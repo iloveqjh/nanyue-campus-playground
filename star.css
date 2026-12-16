@@ -1,0 +1,71 @@
+#arcade{position:absolute;left:calc(var(--g) + 175px);top:var(--g);display:flex;gap:9px}
+#arcade button,#statusBoard,#seek,#roundPop,#racingHint{backdrop-filter:blur(16px);box-shadow:0 4px 20px #001c2425;border:1px solid #fff3;background:#0e2534ce;color:#fff}
+#arcade button{height:46px;gap:8px;padding:0 13px;border-radius:15px;font-weight:630;font-size:14px}
+#arcade #quests{background:linear-gradient(113deg,#fff3c7,#f5c978);color:#412d15;border-color:#fff8d3}
+#arcade #quests kbd{border-color:#8b632659;background:#fff4}
+#arcade button:hover,#arcade .lit{background:#315979}#arcade #quests:hover{filter:brightness(1.09)}
+#switchBelt svg{color:#8affe1}
+#view.enchant{cursor:crosshair}
+#spells{padding:6px;gap:6px;border-radius:21px;background:#102236de}
+#spells button{overflow:hidden;border-radius:16px;width:77px;height:67px;flex-direction:column;gap:2px;padding:0;background:linear-gradient(0deg,color-mix(in srgb,var(--tint) 11%,transparent),transparent);border:1px solid transparent}
+#spells svg{width:31px;height:31px;color:var(--tint);filter:drop-shadow(0 0 5px color-mix(in srgb,var(--tint) 52%,transparent));stroke-width:1.77}
+#spells button[aria-pressed=true],#spells button:hover{background:linear-gradient(0deg,color-mix(in srgb,var(--tint) 36%,transparent),#ffffff0e);border-color:var(--tint)}
+#spells button[aria-pressed=true]:after{content:"";position:absolute;bottom:0;left:24%;right:24%;height:3px;background:var(--tint);box-shadow:0 0 12px var(--tint)}
+#spells sup{position:absolute;top:3px;left:6px;font-size:11px}
+#spells button b{position:absolute;inset:0;background:#111d38ac;transform:scaleY(0);transform-origin:bottom}
+#spells small{position:absolute;font-size:17px;top:10px;text-shadow:0 2px 3px #010e18}
+#spells span{font-size:13px;font-weight:580}
+#adventures,#results{background:linear-gradient(136deg,#162e3cfa,#101e31fb);color:#f9f9f3;border-color:#d3f4ff36;width:min(954px,96vw);max-height:94dvh;padding:24px;overflow:auto;box-shadow:0 26px 90px #02111782}
+#adventures header{padding:0 0 20px}
+#adventures .close,#results .close{color:#e7f4fa;background:#ffffff12}
+.modes{display:grid;grid-template-columns:repeat(3,1fr);gap:15px}
+.modes button{display:flex;flex-direction:column;align-items:stretch;justify-content:start;white-space:normal;border:1px solid #fff2;overflow:hidden;border-radius:16px;gap:0;text-align:left;background:#ffffff08;transition:background .2s,border .2s}
+.modes button:hover{background:#fff1;border-color:#ffc979}
+.painting{height:clamp(120px,22vh,206px);background-size:cover;background-position:center;position:relative}
+[data-run=hunt] .painting{background-image:url('/*HUNT*/')}
+[data-run=race] .painting{background-image:url('/*RACE*/')}
+[data-run=quest] .painting{background-image:url('/*QUEST*/')}
+.painting span{position:absolute;top:13px;left:13px;padding:5px 10px;border-radius:10px;background:#0a192dc7;backdrop-filter:blur(12px);font-size:12px}
+.story{display:flex;flex-direction:column;gap:9px;padding:16px 18px;flex:1}
+.story strong{font-size:20px}
+.story p{font-size:14px;color:#ccdae0;flex:1;line-height:1.65}
+.story footer{display:flex;justify-content:space-between;align-items:center;color:#ffdc8d;margin-top:9px}
+.story small{font-size:14px;font-weight:610}
+.trialActions{display:flex;align-items:center;gap:10px;margin-top:21px;flex-wrap:wrap}
+.trialActions button,#seek button{padding:10px 15px;background:#ffffff15;color:#fff;border-radius:12px;font-size:14px;min-height:40px}
+.trialActions #freeSpell{margin-right:auto;background:#254d58;color:#aafff2}
+.trialActions button:hover,#seek button:hover{box-shadow:inset 0 0 0 1px #ffdc8d}
+.trialActions #againTrial{color:#342117;background:#ffdc8d;font-weight:660}
+#results{width:min(490px,96vw);text-align:center;align-items:center;gap:10px;padding:34px 22px;background:radial-gradient(ellipse at 50% 0,#3e5062 0%,#142939 48%,#0b1a2c 100%)}
+#rewardIcon{font-size:29px;letter-spacing:.15em;color:#ffdc8d;text-shadow:0 0 14px #ffda7d85}
+#finalScore{font-size:42px;color:#ffdf99}
+#rankRecord{color:#d4e8f8;font-size:15px}
+#statusBoard,#seek,#roundPop,#racingHint{position:absolute;left:50%;transform:translateX(-50%);top:var(--g);display:flex;border-radius:17px;overflow:hidden;white-space:nowrap}
+#statusBoard{min-height:48px;gap:20px;align-items:center;justify-content:center;padding:6px 23px;font-variant-numeric:tabular-nums}
+#roundScore{color:#ffdc8d;font-size:19px;min-width:60px}
+#roundState{font-weight:650}
+#roundChain{color:#9effeb;min-width:63px}
+#roundBar{position:absolute;bottom:0;left:0;height:3px;width:100%;transform-origin:left;background:#8affd7}
+#roundPop,#racingHint{top:16%;padding:8px 22px;color:#ffe3a5;font-size:19px;font-weight:660;box-shadow:0 6px 26px #0815313a}
+#racingHint{top:auto;bottom:9%;font-size:15px;color:white}
+#seek{display:block;top:calc(var(--g) + 60px);width:335px;max-width:76vw;text-align:center;padding:12px;white-space:normal}
+#seek small{display:block;letter-spacing:.06em;color:#ffdf9c;font-weight:620}
+#seek strong{display:block;font-size:15px;margin-top:4px}
+#seek p{font-size:13px;color:#cbe6eb;margin:3px auto 9px}
+#seek button{min-height:28px;font-size:13px;padding:5px 10px;margin:0 2px}
+body[data-trial] #hints,body:is([data-trial=hunt],[data-trial=race]) :is(#switchBelt,#loc,#rate,#bottomLeft,#bottomRight,#moveModes,#quick,#meter,#message,#touch .touchBtns),body[data-trial=race] #bottom{display:none}
+body:is([data-trial=hunt],[data-trial=race]) #arcade{left:var(--g)}
+body[data-trial=quest] #roundPop{top:39%}
+@media(max-width:1170px){#arcade kbd{display:none}#arcade{left:calc(var(--g) + 170px)}}
+@media(max-width:970px){#arcade{left:calc(var(--g) + 156px)}#arcade button{height:40px;padding:0 9px}#adventures{padding:16px}.modes{gap:10px}.story{padding:13px}.story p{font-size:13px}}
+@media(max-width:790px){#arcade{left:var(--g);top:calc(var(--g) + 160px);gap:5px;flex-direction:column}#arcade button{height:32px;font-size:12px;border-radius:10px}#arcade svg{width:17px}body:is([data-trial=hunt],[data-trial=race]) #arcade{top:var(--g)}#spells button{width:min(15.7vw,58px);height:53px;border-radius:12px}#spells svg{width:23px;height:23px}#spells span{font-size:11px}#spells sup{display:none}}
+@media(max-width:680px){#adventures{width:96vw}.modes{grid-template-columns:1fr}.modes button{flex-direction:row}.painting{height:auto;width:33%}.story{gap:3px;padding:10px}.story strong{font-size:16px}.story footer{margin-top:0}.trialActions{gap:6px;margin-top:12px;justify-content:center}.trialActions button{font-size:12px;min-height:35px;padding:6px 10px}.painting span{top:6px;left:6px;font-size:10px}#adventures header{padding-bottom:12px}#seek{top:126px;left:auto;right:var(--g);transform:none;max-width:calc(100vw - 148px);padding:8px}#seek strong{font-size:13px}#seek p{font-size:11px}#seek button{font-size:11px;padding:3px 7px}#statusBoard{top:var(--g);right:var(--g);left:auto;transform:none;min-height:35px;padding:4px 11px;gap:9px;font-size:12px}#roundScore{font-size:14px;min-width:44px}#roundChain{min-width:40px}#roundPop{font-size:15px}}
+@media(max-width:540px){#arcade{top:calc(var(--g) + 132px)}#adventures{padding:12px}.trialActions #freeSpell{margin-right:0}.story p{font-size:12px}}
+@media(max-height:550px) and (min-width:541px){#arcade{flex-direction:row;top:var(--g);left:calc(var(--g) + 144px)}#arcade button span{display:none}#seek{top:61px;padding:7px}#adventures header{padding-bottom:10px}.painting{height:82px}.story{gap:3px;padding:8px}.story strong{font-size:16px}.story footer{margin-top:0}.story p{font-size:12px}.trialActions{margin-top:10px}.trialActions button{min-height:31px;padding:6px 10px}}
+@media(max-height:450px) and (max-width:540px){#arcade{top:50px;flex-direction:row}#arcade button span{display:none}}
+@media(max-width:358px){#arcade button{padding:0 6px;gap:3px}#statusBoard{font-size:11px;gap:5px;padding:4px 7px}}
+#spells #nova{--tint:#ffdc8e;margin-left:4px;background:linear-gradient(0deg,#ffcb5866 0%,#ffcb5822 var(--energy),#ffffff08 var(--energy));border-color:#ffc46b4a}
+#nova em{position:absolute;right:4px;top:3px;font-size:10px;line-height:1;color:#ffdf9d;font-style:normal}
+#spells #nova svg{width:27px;margin-top:4px}
+#spells #nova.charged{box-shadow:inset 0 0 15px #ffc34166,0 0 13px #ffa61742;border-color:#fff0be;color:#ffefcb}
+@media(max-width:660px){#spells{gap:3px;padding:4px}#spells button{width:min(14.2vw,55px)}#spells #nova{margin-left:0}#nova em{font-size:9px}#spells #nova svg{margin-top:7px;width:22px;height:17px}}

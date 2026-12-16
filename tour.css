@@ -1,0 +1,140 @@
+#lobby .launchList :is(#visit,#play){
+ display:flex;grid-column:auto;gap:10px;align-items:center;justify-content:space-between;
+ height:clamp(45px,7.1vh,60px);font-size:clamp(16px,1.35vw,20px);padding:0 clamp(12px,1.28vw,21px)
+}
+#lobby #play{background:#193947d9;border-color:#abd3d559;color:#eef9fc}
+#lobby #play:hover{background:#275164}
+#arcade #pinsOn{display:none}
+body.tour #arcade #pinsOn{display:flex;align-items:center;gap:7px;background:#122e32cd;color:white;border:1px solid #d1e3e332}
+body.tour :is(#slots,#target,#motion,#quests,#arsenal,#switchBelt,#arsenalRow,#bottomRight,#interaction,#reticle,#companionRow,#touch [data-key=KeyG]),
+body.tour #options .pair:has(:is(#radius,#festival,#shake)){display:none!important}
+body.tour #guide{background:#10252abf;color:white}
+body.tour #guide:has(span:empty){display:none}
+body.tour #bottom{grid-template-columns:1fr auto 1fr}
+#landmarks{position:fixed;inset:0;pointer-events:none;overflow:hidden}
+body[data-page]:not([data-page=""]) #landmarks{visibility:hidden}
+#landmarks span{position:absolute;left:0;top:0;white-space:nowrap;display:block;width:max-content;
+ font-size:13px;font-weight:550;letter-spacing:.04em;padding:6px 12px;color:#fff;
+ background:#071e23c7;border:1px solid #eaf6e762;border-radius:18px;box-shadow:0 3px 10px #0002;
+ margin-top:-14px;will-change:transform}
+#landmarks span:after,#landmarks span:before{content:'';position:absolute;left:50%;top:100%;width:1px;height:10px;background:#f2fff1}
+#landmarks span:after{height:5px;width:5px;border-radius:50%;margin:9px 0 0 -2px;box-shadow:0 0 0 2px #112e3990}
+@media(max-width:580px){
+ #lobby .launchList :is(#visit,#play){font-size:15px;padding:0 12px}
+ body.tour #arcade #pinsOn{font-size:12px;min-width:62px;padding:0 7px}
+ body.tour #arcade #pinsOn kbd{display:none}
+ #landmarks span{font-size:12px;padding:4px 10px}
+}
+@media(max-height:570px){#lobby .launchList :is(#visit,#play){height:40px;font-size:15px}}
+
+#lobby{background:linear-gradient(94deg,#061414ee 0%,#101e23bf 20%,#1828285e 40%,#10202109 70%,#0c120c3d),linear-gradient(0deg,#11222088,transparent 32%)}
+#lobby .mast{color:#def4ec;letter-spacing:.209em;font-weight:550}
+#lobby .launch h1{letter-spacing:.045em;text-shadow:0 5px 34px #101c2157}
+#lobby .launchList button{border-radius:9px;box-shadow:0 3px 10px #0d1d1f12;transition:background .18s,border-color .18s,filter .18s}
+#lobby .launchList #visit{background:#f3f0e6;color:#163133;border:1px solid white}
+#lobby .launchList #visit:hover{background:white;color:#0d554a}
+#lobby .launchList #play,#lobby .launchList [data-wardrobe],#lobby .launchList #allTrials{background:#132831bc;color:#f9f4e9}
+#lobby .launchList [data-rift=siege]{background:#653129ca;color:#ffe1ce;border-color:#ef997b80}
+#lobby .launchList [data-rift=split]{background:#212536db;color:#e3e5fc;border-color:#afb8e67d}
+#lobby .launchList button:not(#visit):hover{filter:brightness(1.38);border-color:#fff8}
+#lobby #heroFigure:before{background:radial-gradient(ellipse 53% 55% at 52% 47%,#bbcdca2e 36%,transparent 88%)}
+#lobby #actorName{color:#ffe2b5}
+#lobby #manual{text-decoration-color:#cfdbd985}
+@media(max-width:640px) and (orientation:portrait){#lobby{background:linear-gradient(0deg,#071823fa,#071823c0 43%,#07182319 84%)}#lobby .mast{font-size:12px}}
+
+body:not(.frogActor) .frogKeys,body:not(.frogActor) #touch :is([data-key=KeyI],[data-key=KeyO]),
+body:is([data-trial],.armed,.flying) :is(.frogKeys,#touch [data-key=KeyI],#touch [data-key=KeyO]){display:none}
+#touch :is([data-key=KeyI],[data-key=KeyO]){font-size:16px;color:#ffebad}
+#actorGroups{
+ display:grid;grid-template-columns:1fr 1.25fr 1fr 1fr 1fr;gap:2px;flex-shrink:0;
+ background:#001b25a3;padding:3px;border:1px solid #b9efef1c;border-radius:11px
+}
+#actorGroups button{background:transparent;min-width:0;border-radius:8px;font-size:clamp(12px,1.5vw,14px);padding:7px 0;color:#c0d3dc;white-space:nowrap}
+#actorGroups button:hover{background:#ffffff12}
+#actorGroups button[aria-pressed=true]{color:#082731;font-weight:700;background:#bbefdd}
+#roster button[hidden]{display:none!important}
+#roster button>span{white-space:nowrap}
+#roster small{letter-spacing:.025em;white-space:nowrap}
+#wardrobe.mascot :is(#laughView,#crawlView){color:#ffeaad;border-color:#ffdb8875}
+@media(max-width:740px){
+ #wardrobe .turnTools{right:3%;gap:4px}
+ #wardrobe .turnTools button{font-size:12px;padding:6px 7px}
+}
+@media(max-width:575px) and (orientation:portrait){
+ #wardrobe{height:min(830px,96dvh);grid-template:44px minmax(0,1fr) 39px 72px 50px / minmax(0,1fr);padding:0;gap:5px}
+ .dressControls{display:contents}
+ #wardrobe .dressControls header{grid-row:1;align-self:center;padding:2px 12px}
+ #wardrobe #dressFigure{grid-row:2}
+ #wardrobe .identity{top:6%;left:5%}
+ #wardrobe #figure{top:-2%;height:96%}
+ #actorGroups{grid-row:3;margin:0 7px}
+ #actorGroups button{font-size:14px;padding:3px}
+ #wardrobe #roster{margin:0 7px;grid-row:4;grid-template:1fr / repeat(var(--slots),minmax(0,1fr));gap:3px}
+ #wardrobe #roster button{flex-direction:column;padding:3px 0;gap:3px;justify-content:center;align-items:center}
+ #wardrobe #roster button i{width:91%;max-width:36px;height:35px;max-height:35px}
+ #wardrobe #roster button span{font-size:clamp(10px,3.1vw,13px);white-space:nowrap}
+ #wardrobe #confirmActor{grid-row:5;margin:0 8px 8px}
+ #wardrobe .turnTools{width:94%;bottom:3%;justify-content:center}
+ #wardrobe .turnTools button{padding:7px clamp(3px,1.3vw,7px);font-size:12px}
+}
+@media(max-height:570px) and (orientation:landscape){
+ #wardrobe .dressControls{gap:6px;padding:7px 9px}
+ #actorGroups button{padding:4px 0;font-size:12px}
+ #wardrobe #roster{grid-template-columns:repeat(2,minmax(0,1fr));grid-template-rows:repeat(4,minmax(29px,1fr));grid-auto-rows:minmax(28px,1fr);gap:4px}
+ #wardrobe #roster small{display:none}
+ #wardrobe #roster button{padding:2px 3px;gap:5px}
+ #wardrobe #roster button i{max-height:39px}
+ #wardrobe #roster button span{font-size:13px}
+ #wardrobe .turnTools{bottom:2%}
+ #wardrobe .turnTools button{padding:5px 7px;font-size:12px}
+}
+
+/* The mood picker only belongs to the base companion. It leaves the model
+   visible after a selection and reuses the existing save / cancel controls. */
+#moodPick{position:absolute;top:6.5%;right:5%;z-index:4;--dot:#94ecd2}
+#moodButton{display:flex;align-items:center;gap:9px;padding:9px 13px;font-size:14px;color:#f1fffd;background:#09202fca;border:1px solid #e4fcff52;border-radius:13px}
+#moodButton b{width:7px;height:7px;border-right:2px solid;border-bottom:2px solid;transform:translateY(-2px) rotate(45deg)}
+#moodButton[aria-expanded=true] b{transform:translateY(2px) rotate(225deg)}
+#moodPick i{display:block;width:14px;height:14px;flex-shrink:0;background:radial-gradient(circle at 33% 22%,#fff6 0%,transparent 60%),var(--dot);border-radius:100%;box-shadow:inset 0 -1px 4px #0217242e,0 0 0 1px #ffffff32}
+#moodPick :is([data-mood=auto],[data-state=auto]) i{background:conic-gradient(#ffdda3,#fd899f,#b08eff,#44b5fd,#42de99,#ffdda3)}
+#moodPick :is([data-mood=nebula],[data-state=nebula]) i{background:radial-gradient(ellipse at 70% 18%,#92bbff,transparent 34%),linear-gradient(132deg,#070522,#7f3aaf,#19256e 71%,#080924)}
+#moodChoices{display:grid;position:absolute;top:calc(100% + 8px);right:0;gap:3px;grid-template-columns:repeat(3,minmax(0,1fr));padding:7px;width:min(251px,86vw);border-radius:15px;box-shadow:0 10px 28px #04122261;border:1px solid #cdebe845;background:#0a202bea;backdrop-filter:blur(17px)}
+#moodChoices button{font-size:14px;padding:9px 2px;display:flex;gap:7px;align-items:center;justify-content:center;background:#ecfcff08;color:#e5f0ed;min-width:0;border-radius:9px}
+#moodChoices button:hover{background:#e4ffff20}
+#moodChoices button[aria-pressed=true]{background:#e1f7ef;color:#0c2932}
+#moodChoices[hidden],#moodPick[hidden],#moodHint[hidden]{display:none!important}
+@media(max-width:744px),(max-height:510px){
+ #moodPick{top:4%;right:4%}
+ #moodButton,#moodChoices button{font-size:12px}
+ #moodButton{padding:7px 9px}
+ #moodChoices{gap:3px;padding:5px;width:min(230px,85vw);max-height:calc(77dvh - 85px);overflow:auto}
+}
+@media(max-height:395px){
+ #moodChoices button{padding:5px 0}
+}
+
+/* Shooting drill. One meter, one input, the ordinary pause and result pages. */
+.trialActions #courtRound{display:flex;gap:8px;align-items:center;background:#653f38;color:#ffdbad}
+#courtRound svg{width:22px;fill:none;stroke:currentColor;stroke-width:1.44}
+#courtRound small{font-size:12px;color:#fff7dc}
+#shotMeter{position:absolute;left:50%;bottom:calc(8.5vh + env(safe-area-inset-bottom));transform:translateX(-50%);display:grid;gap:12px;
+ width:min(366px,88vw);padding:15px 21px 19px;border-radius:16px;border:1px solid #ffffff3b;background:linear-gradient(125deg,#0d2332f0,#0d2935de);
+ color:#f9fff9;text-shadow:0 1px 4px #09212c;box-shadow:0 8px 31px #061a3444;touch-action:manipulation;pointer-events:auto;font-size:14px}
+#shotMeter:disabled{opacity:1;cursor:default}
+#shotMeter span{display:flex;align-items:center;justify-content:space-between;gap:5px}
+#shotMeter b{color:#ffdb94;font-weight:600;font-variant-numeric:tabular-nums}
+#shotMeter i{display:block;height:11px;background:#ffffff36;border-radius:9px;position:relative}
+#shotMeter s{position:absolute;inset-block:0;border-radius:6px;background:#44dca8}
+#shotMeter em{display:block;position:absolute;width:5px;height:24px;top:50%;transform:translate(-50%,-50%);border-radius:4px;background:white;box-shadow:0 1px 5px #09232696}
+#shotMeter.inside s{background:#8effc9;box-shadow:0 0 14px #61efaf69}
+#shotMeter.airborne i{opacity:.4}
+body[data-trial=court] :is(#loc,#arsenal,#switchBelt,#moveModes,#quick,#rate,#bottomLeft,#bottomRight,#bottom,#meter,#message,#target,#hints,#touch,#chatNpc,#interaction){display:none!important}
+body[data-trial=court] #arcade{left:var(--g)}
+body[data-trial=court] #roundPop{top:24%}
+@media(max-width:560px),(max-height:550px){#shotMeter{bottom:6vh;padding:10px 15px 14px;font-size:13px;gap:8px}#shotMeter i{height:8px}#shotMeter em{height:16px}}
+
+/* Keep the three actions clear of both the mini-map and camera controls. */
+@media(min-width:541px) and (max-width:586px) and (max-height:550px){
+ body:not([data-trial]) #arcade,body[data-trial=quest] #arcade{left:calc(var(--g) + 121px);gap:3px}
+ #arcade button{width:32px;padding:0;min-width:32px}
+}

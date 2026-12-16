@@ -1,0 +1,21 @@
+广东江门南粤学院 · 0.7 地表和周边
+
+周边地貌、林地覆盖、色彩分区以及开阔水面的部分轮廓用下述资料加工。
+坐标经模型配准。校园、道路和站前广场做了局部整平，山体轮廓经重采样，
+外圈用于远眺。区域内的植被、建筑与设施含推测和程序生成部分。
+本作品是学习用的三维视景，不能用于测量或出行导航。
+
+Contains modified Copernicus Sentinel data 2026.
+Sentinel-2 L2A 主景 S2A_49QFE_20261007_0_L2A。
+https://earth-search.aws.element84.com/v1/collections/sentinel-2-l2a/items/S2A_49QFE_20261007_0_L2A
+https://registry.opendata.aws/sentinel-2-l2a-cogs/
+近处延续 0.5 配准。外围按 B03、B04、B08 和 SCL 衍生植被、水域与基底色。
+游戏中没有在线卫星图层。原始卫星产品和私人拍摄文件不随包提供。
+
+Terrain produced using Copernicus WorldDEM-30 © DLR e.V. 2010-2014 and © Airbus Defence and Space GmbH 2014-2018 provided under COPERNICUS by the European Union and ESA; all rights reserved.
+https://dataspace.copernicus.eu/explore-data/data-collections/copernicus-contributing-missions/collections-description/COP-DEM
+
+© OpenStreetMap contributors
+https://www.openstreetmap.org/copyright
+用于地物轮廓的派生矢量数据库随包提供于 licenses/district.json，适用 ODbL 1.0。
+https://opendatacommons.org/licenses/odbl/1-0/

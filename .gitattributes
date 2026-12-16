@@ -1,0 +1,8 @@
+*.gz binary
+*.webp binary
+
+*.pack binary
+*.jpg binary
+*.mp4 binary
+*.glb binary
+*.npz binary

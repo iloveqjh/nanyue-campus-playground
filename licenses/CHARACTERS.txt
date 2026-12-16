@@ -1,0 +1,17 @@
+南粤校园漫游 0.7　角色和动作来源
+
+人物
+MakeHuman 团队与社区作者，CC0 1.0。各项服装、鞋、发型、人体和表情的作者及许可列于 MH-ASSETS.md。
+https://github.com/ffunch/vrm-avatar-maker/blob/1435345c66da752e0e7a3b6cbae2c09bb1766c98/ASSETS.md
+角色搭配工具 VRM Avatar Maker © 2026 Flemming Funch，MIT，工具许可见 LICENSE-AvatarMaker.txt。
+https://github.com/ffunch/vrm-avatar-maker/tree/1435345c66da752e0e7a3b6cbae2c09bb1766c98
+在本地离线编辑器中组合衣装与外形，导出后重新制作了运行时蒙皮、服饰配件、光效、姿态和动作混合。六个可选角色、四套专用路人底模及三套异变体底模均使用同一套素材来源。角色和剧情设定为虚构，未使用真人面部照片。
+
+动作
+Universal Animation Library，Quaternius，Standard 免费版，CC0 1.0。许可文本见 LICENSE-CC0.txt。
+https://quaternius.com/packs/universalanimationlibrary.html
+使用 J-Ponzo 提供的标准版 glTF 镜像，取 20 段动作进行关节映射、时间重采样和混合。
+https://github.com/J-Ponzo/gltf-universal-animation-library/tree/e24c23cf2a1323488a3faa226ea7ea21f644b73e
+
+引擎和场景
+Three.js、Rapier、Yuka 和西湖大学项目的许可分别随包保留。OpenStreetMap、Copernicus 来源见游戏中的「设置与操作 → 模型与数据来源」。上述 CC0 说明仅指对应的人体与动作素材。

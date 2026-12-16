@@ -1,0 +1,270 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,user-scalable=no,viewport-fit=cover"><title>南粤学院 · 校园漫游 0.7.1 · 社团版</title>
+<style>/*STYLE*/</style></head>
+<body>
+<canvas id="view" tabindex="0" role="application" aria-label="校园三维漫游。WASD 移动，移动鼠标转向，F 飞行，M 打开地图"></canvas>
+<div id="topShade"></div>
+<section id="hud" hidden>
+ <div id="landmarks" hidden aria-hidden="true"></div>
+ <button id="chatNpc" hidden><kbd>Y</kbd> 与<span id="chatName"></span>交谈</button>
+ <div id="speech" hidden><b id="speechName"></b><span id="speechLine"></span></div>
+ <div id="hurt" hidden></div>
+ <div id="siegeHud" hidden>
+  <canvas id="sonar" width="256" height="256" aria-label="丧尸与光核的位置"></canvas>
+  <div class="siegeTop">
+   <b id="wave"></b><span id="remaining"></span><span id="killTotal"></span>
+  </div>
+  <div class="hp"><div><b>生命</b><b id="life"></b></div><div class="track"><i id="vital"></i></div></div>
+  <div id="boss" hidden><strong id="bossName"></strong><div class="track"><i id="bossBar"></i></div></div>
+  <div id="feedback" aria-hidden="true"></div><div id="danger" hidden></div>
+   <div id="streak" hidden></div>
+ </div>
+ <button id="ultimate" hidden><kbd>G</kbd><span>超新星</span><b id="chargeNum"></b></button>
+ <button id="abort" hidden>离开本局</button>
+ <div id="runnerHud" hidden>
+   <div class="running"><b id="runTime"></b><span id="runState"></span><strong id="runNext"></strong><svg id="wayArrow" viewBox="0 0 24 24"><path d="m12 2 8 19-8-4-8 4Z"/></svg><div class="track"><i id="runFill"></i></div></div>
+   <div class="runnerBtns"><span id="jumpReady"></span><button id="airDash">冲刺 <kbd>E</kbd></button><button id="rewind">回存档点 <kbd>R</kbd></button></div>
+  </div>
+ <div id="studioHud" hidden><b id="towerText"></b><button id="resetCut">撤销 <kbd>Z</kbd></button><button id="retryStage">重建 <kbd>R</kbd></button></div>
+ <div id="arcade"><button id="pinsOn" aria-pressed="true"><span id="pinsLabel">隐藏地标</span><kbd>U</kbd></button><button id="quests" title="校园挑战 J"><svg viewBox="0 0 24 24"><path d="M7 3h10v7a5 5 0 0 1-10 0zM7 5H3q0 7 4 7m10-7h4q0 7-4 7M12 15v5m-4 1h8"/></svg><span>校园挑战</span><kbd>J</kbd></button>
+ <button id="arsenal" title="切换武器与工具 Tab"><svg viewBox="0 0 24 24"><path d="m5 14 9-10 6-1-1 6-9 10m-7-7 9 9M7 17l-4 4"/></svg><span id="arsenalText">武器</span><kbd>Tab</kbd></button><button id="switchBelt" title="切换星术和工具 C"><svg viewBox="0 0 24 24"><path d="m10 3 2.5 7L19 13l-6.5 2L10 22l-2.5-7L1 13l6.5-3zM19 1v7m-3.5-3.5h7"/></svg><span id="switchLabel">星术</span><kbd>C</kbd></button></div>
+ <div id="statusBoard" hidden><strong id="roundScore"></strong><span id="roundState"></span><span id="roundChain"></span><b id="roundBar"></b></div>
+ <button id="shotMeter" hidden><span><strong id="shotTip"></strong><b id="shotRange"></b></span><i><s id="shotGreen"></s><em id="shotTick"></em></i></button>
+ <div id="seek" hidden><small id="collectCount"></small><strong id="riddle"></strong><p id="clue"></p><button id="reveal">显示地点</button><button id="openMap">打开地图</button></div>
+ <div id="roundPop" hidden></div><button id="racingHint" hidden>A / D 转向　W 加速　S 减速</button>
+
+ <button class="loc" id="loc" title="校园地图 M">
+  <canvas id="mini" width="314" height="314"></canvas>
+  <span class="place"><span id="place">湖心广场</span><kbd>M</kbd></span>
+ </button>
+ <div id="playHelp"><span class="frogKeys"><kbd>I</kbd><span id="lowHint">趴走</span> <kbd>O</kbd><span id="emoteHint">捧腹笑</span> <span id="moodHint" hidden><kbd>]</kbd>心情</span></span><kbd>K</kbd>角色 <kbd>V</kbd>视角 <kbd>Esc</kbd>暂停</div>
+ <div id="tools">
+  <div id="moveModes" class="glass">
+   <button data-mode="0" aria-label="第三人称步行" title="第三人称步行 V"><i data-i="person"></i><span>步行</span></button>
+   <button data-mode="1" aria-label="第一人称" title="第一人称 V"><i data-i="eye"></i><span>第一人称</span></button>
+   <button data-mode="2" aria-label="自由飞行" title="自由飞行 F"><i data-i="fly"></i><span>飞行</span></button>
+  </div>
+  <div class="glass" id="quick">
+   <button id="time" title="日夜光影 N" aria-label="日夜光影"><i data-i="sun"></i><span id="hour">日景</span></button>
+   <b></b><button id="motion" title="慢动作 X" aria-label="切换四分之一速度" aria-pressed="false"><i data-i="slow"></i></button><button id="shot" title="保存画面 P" aria-label="保存画面"><i data-i="camera"></i></button>
+   <button id="expand" title="全屏" aria-label="切换全屏"><i data-i="expand"></i></button>
+   <button id="more" title="设置与操作说明" aria-label="设置与操作说明"><i data-i="settings"></i></button>
+  </div>
+ </div>
+ <div class="panel panel-time" id="sunPanel" hidden>
+  <div id="sunSteps"><button data-sun="0"><i data-i="sun"></i>日景</button><button data-sun="0.51"><i data-i="sunset"></i>黄昏</button><button data-sun="1"><i data-i="moon"></i>夜景</button></div>
+  <input type="range" id="light" min="0" max="100" aria-label="日夜光影" value="0">
+ </div>
+ <div id="rate" class="glass" hidden>¼ 倍速　<kbd>X</kbd></div>
+ <div id="meter" class="glass" hidden></div>
+ <div id="target" hidden></div>
+ <div id="reticle" aria-hidden="true"><svg viewBox="0 0 48 48"><path d="M4 24h9m22 0h9M24 4v9m0 22v9"/><circle cx="24" cy="24" r="3"/></svg><b id="crossHit" hidden><svg viewBox="0 0 44 44"><path d="M7 7l7 7M30 14l7-7M14 30l-7 7M30 30l7 7"/></svg></b></div>
+ <button id="firePad" hidden>释放</button><div id="interaction" hidden></div>
+ <div id="hints" class="glass">
+  <p><span id="walkHelp">移动</span><span><kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd></span></p>
+  <p><span>转动视角</span><b id="lookHelp">移动鼠标</b></p>
+  <p><span id="jumpLabel">跳跃</span><kbd>空格</kbd></p>
+  <p id="sinkRow" hidden><span>下降</span><kbd>Q</kbd></p>
+  <p><span id="fastLabel">跑步</span><kbd>Shift</kbd></p>
+  <p><span id="flyLabel">切换飞行</span><kbd>F</kbd></p>
+ </div>
+ <div id="touch">
+  <div id="pad"><i></i></div>
+  <div class="touchBtns"><button data-key="KeyI" aria-label="伙伴姿势">趴</button><button data-key="KeyO" aria-label="伙伴动作">笑</button><button data-key="KeyG" aria-label="抛出"><i data-i="toss"></i></button><button data-key="Space" aria-label="跳跃或上升"><i data-i="up"></i></button><button data-key="KeyQ" aria-label="下降"><i data-i="down"></i></button></div>
+ </div>
+ <div id="bottom">
+  <div class="glass little" id="bottomLeft">
+   <button id="menuPlay" title="打开暂停菜单" aria-label="暂停"><svg viewBox="0 0 24 24"><path d="M9 4v16M15 4v16"/></svg></button><button id="lock" title="锁定鼠标 L" aria-label="锁定鼠标"><i data-i="aim"></i></button>
+   <button id="help" aria-label="查看操作说明" title="操作说明"><i data-i="help"></i></button>
+  </div>
+  <div id="belt">
+   <div id="guide"><span id="guideLabel"></span></div>
+   <div id="arsenalRow"><div id="arms" hidden></div><button id="dash" hidden><kbd>E</kbd><span id="dashTime">闪身</span></button><button id="frost" hidden><kbd>Q</kbd><span id="frostTime">霜环</span></button></div>
+   <div class="glass" hidden id="spells"><button id="nova" aria-label="星雨" title="G · 施法积累能量，蓄满释放星雨"><sup>G</sup><svg viewBox="0 0 32 32"><path d="m17 3 3.5 9.7L30 16l-9.5 3.3L17 29l-3.5-9.7L4 16l9.5-3.3Z"/><path fill="currentColor" d="m17 11 4 5-4 5-4-5zM6 2v8m-4-4h8m16 17v6m-3-3h6"/></svg><span>星雨</span><em id="novaLevel"></em></button></div><div id="slots" class="glass"></div>
+  </div>
+  <div class="glass little" id="bottomRight">
+   <button id="undo" title="撤销 Z" aria-label="撤销"><i data-i="undo"></i></button>
+   <button id="restore" title="复原全部场景" aria-label="复原全部场景"><i data-i="reset"></i></button>
+  </div>
+ </div>
+</section>
+<div id="message" role="status" hidden></div>
+<div class="modal" id="menu" hidden>
+<section id="lobby" class="page" hidden>
+  <div id="heroFigure"><canvas id="figure" aria-label="角色预览。拖动旋转，双击放大。" hidden></canvas></div>
+  <div class="launch">
+   <div class="mast"><svg viewBox="0 0 36 36"><path d="M3 28 17 4l16 24H21l-3-5-3 5zm8-4h3l7-12m1 5-4 6"/></svg>广东江门南粤学院</div>
+   <h1>校园漫游</h1>
+   <div class="launchList">
+    <button id="visit" class="prime">实景校园 <i data-i="next"></i></button>
+    <button id="play">创造漫游 <i data-i="next"></i></button>
+    <button data-rift="siege"><svg viewBox="0 0 24 24"><path d="M7 4 4 9l2 9 6 3 6-3 2-9-3-5-5-2zM7 9l3 2m7-2-3 2M8 16l4-2 4 2m-6-1v3m4-3v3"/></svg>丧尸入侵</button>
+    <button data-rift="split"><svg viewBox="0 0 24 24"><path d="M10 4 4 6v14h4l3-8-3-2zm4 0 6 2v14h-8l3-8-2-2z"/></svg>裂楼试验场</button>
+    <button data-wardrobe>切换角色　<span id="actorName"></span></button>
+    <button id="allTrials">全部挑战 <kbd>J</kbd></button>
+    <button id="manual">编辑模式（按住拖动视角）</button>
+   </div>
+   <p id="lookNote"></p>
+  </div>
+ </section>
+ <section id="wardrobe" class="page" hidden>
+  <div class="dressControls">
+   <header><h1>切换角色</h1><button class="close" aria-label="返回"><i data-i="x"></i></button></header>
+   <div id="actorGroups" role="group" aria-label="角色分类"></div>
+   <div id="roster" role="group" aria-label="角色列表"></div>
+   <button id="confirmActor" class="prime"></button>
+  </div>
+  <div id="dressFigure">
+   <div class="identity"><strong id="actorCaption"></strong><em id="actorRole"></em></div>
+   <div id="moodPick" hidden>
+    <button id="moodButton" aria-expanded="false" aria-controls="moodChoices"><i></i><span>心情 · 自动</span><b></b></button>
+    <div id="moodChoices" role="group" aria-label="伙伴心情" hidden></div>
+   </div>
+   <div class="turnTools"><button id="laughView" title="游戏中按 O" hidden>捧腹笑</button><button id="crawlView" title="游戏中按 I" hidden>趴着走</button><button id="wingView" title="切换星翼，通关天际接力和丧尸入侵可获得新配色">试穿星翼</button><button id="zoomView">近看</button><button id="poseView">跑动</button></div>
+  </div>
+ </section>
+ <section id="pause" class="page" hidden>
+   <h1>已暂停</h1>
+   <div class="pauseGrid">
+    <button id="resume" class="prime">继续游戏</button>
+    <button id="pauseChallenge">挑战 <kbd>J</kbd></button>
+    <button id="pauseMap">地图 <kbd>M</kbd></button>
+    <button data-wardrobe>切换角色 <kbd>K</kbd></button><button id="pauseOpts">设置与操作</button>
+    <button id="cursor">编辑 · 拖动视角</button>
+    <button id="swapMode">进入实景校园</button>
+    <button id="pauseExit">退出本局</button>
+    <button id="pauseHome">回到首页</button>
+   </div>
+ </section>
+<section id="levelUp" class="page" hidden>
+   <h1 id="upWave"></h1><p id="upTotal"></p>
+   <h2>选一项强化，进入下一波</h2><div id="upgrades"></div>
+   <button id="stopWaves">结束挑战</button>
+  </section>
+<section id="adventures" class="page" hidden>
+ <header><h1>校园挑战</h1><button class="close" aria-label="返回校园"><i data-i="x"></i></button></header>
+ <div class="modes">
+   <button data-rift="siege">
+    <div class="painting"><span>5 波</span></div>
+    <div class="story"><strong>丧尸入侵</strong><p>逐波强化，击败领主赢取紫电星翼。</p><footer><small id="siegeRecord"></small><i data-i="next"></i></footer></div>
+   </button>
+   <button data-rift="split">
+    <div class="painting"><span>沙盒</span></div>
+    <div class="story"><strong>裂楼试验场</strong><p>劈开钟楼、轰出缺口，走进废墟。</p><footer><small>随时重建</small><i data-i="next"></i></footer></div>
+   </button>
+   <button data-run="parkour">
+    <div class="painting"><span>17 段</span></div>
+    <div class="story"><strong>天际接力</strong><p>二段跳接冲刺，抵达终点赢取流金星翼。</p><footer><small></small><i data-i="next"></i></footer></div>
+   </button>
+   <button data-run="hunt">
+    <div class="painting"><span>60 秒</span></div>
+    <div class="story"><strong>星灵追逐</strong><p>风眼聚拢，雷链连击，蓄满释放星雨。</p><footer><small></small><i data-i="next"></i></footer></div>
+   </button>
+   <button data-run="race">
+    <div class="painting"><span>20 环</span></div>
+    <div class="story"><strong>逐风飞行</strong><p>穿过圆环中心，连续冲刺刷新纪录。</p><footer><small></small><i data-i="next"></i></footer></div>
+   </button>
+   <button data-run="quest">
+    <div class="painting"><span>8 枚印记</span></div>
+    <div class="story"><strong>寻光集章</strong><p>读线索找地标，集齐印记解锁随行星灵。</p><footer><small></small><i data-i="next"></i></footer></div>
+   </button>
+ </div>
+ <div class="trialActions"><button id="courtRound" data-run="court"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3v18M5.5 5.8q8 6.2 0 12.4M18.5 5.8q-8 6.2 0 12.4"/></svg>投篮接力 · 45 秒 <small></small><i data-i="next"></i></button><button id="survive" data-rift="survival">无尽入侵 <small id="longRecord"></small><i data-i="next"></i></button><button id="freeSpell">自由施法 · 前往积木塔 <i data-i="next"></i></button><button class="close" id="resumeTrial">返回校园</button><button id="leaveTrial" hidden>退出本局</button></div>
+</section>
+<section id="results" class="page" hidden>
+ <div id="rewardIcon"></div><h1 id="endName"></h1><strong id="finalScore"></strong><p id="finalInfo"></p><small id="rankRecord"></small>
+ <button id="claimWings" hidden></button>
+ <div class="trialActions"><button class="close" id="backCampus">返回校园</button><button id="otherTrial">换玩法</button><button id="continueHorde" data-rift="survival" hidden>无尽入侵</button><button id="againTrial">再来一局</button></div>
+</section>
+
+<section id="book" class="page" hidden>
+ <div id="mapPane">
+  <canvas id="map" aria-label="可点击的校园平面图"></canvas>
+  <div class="north"><strong>N</strong><i data-i="north"></i></div>
+  <div id="mapBtns"><button id="plus" aria-label="放大"><i data-i="plus"></i></button><button id="minus" aria-label="缩小"><i data-i="minus"></i></button><button id="recenter" title="回到当前位置" aria-label="回到当前位置"><i data-i="aim"></i></button></div>
+  <div id="mapCredit">离线示意图 · 位置仅供参考　© OpenStreetMap contributors</div>
+  <button id="pinJump" hidden><i data-i="fly"></i>飞到这里</button>
+  <div id="mapTip" hidden></div>
+ </div>
+ <aside id="destination">
+  <header><h1>前往校园各处</h1><button class="close" aria-label="关闭地图"><i data-i="x"></i></button></header>
+  <div id="filters"></div><div id="destList"></div>
+ </aside>
+</section>
+<section id="options" class="page" hidden>
+ <header><h1>漫游设置</h1><button class="close" aria-label="关闭设置"><i data-i="x"></i></button></header>
+ <div class="scroll">
+  <div class="pair"><label for="quality">画面质量</label><select id="quality"><option value="0">流畅</option><option value="1">均衡</option><option value="2" selected>精细</option><option value="3">超清</option></select></div>
+  <div class="pair"><label for="cloudCover">日间天气</label><select id="cloudCover"><option value="0">晴朗</option><option value=".18" selected>少云</option><option value=".62">薄云</option><option value="1">阴天</option><option value="wet">雨后</option></select></div>
+  <div class="pair"><label for="speed">飞行速度</label><select id="speed"><option value="6">慢速 · 6 米/秒</option><option value="15" selected>常速 · 15 米/秒</option><option value="36">快速 · 36 米/秒</option></select></div>
+  <div class="pair"><label for="radius">拆解范围</label><select id="radius"><option value=".59">小</option><option value="1.27" selected>中</option><option value="2.25">大</option></select></div>
+  <label class="pair">鼠标灵敏度<input type="range" id="sensitivity" min="28" max="230" value="100"><b id="senseLabel">100%</b></label>
+  <label class="pair">平滑鼠标转向<input type="checkbox" id="smoothLook" checked></label>
+  <label class="pair">游戏声音<input type="checkbox" id="sounds" checked></label>
+  <label class="pair">音量<input type="range" id="volume" min="0" max="100" value="72"><b id="volLabel">72%</b></label>
+  <label class="pair">湖上花灯与睡莲<input type="checkbox" id="festival" checked></label>
+  <label class="pair">校园路人<input type="checkbox" id="footTraffic" checked></label>
+  <label class="pair">镜头震动与冲击特效<input type="checkbox" id="shake" checked></label>
+  <label class="pair">显示帧率<input type="checkbox" id="performance"></label>
+  <label class="pair">挑战配乐<input type="checkbox" id="music" checked></label>
+  <label class="pair" id="companionRow" hidden>星灵随行<input type="checkbox" id="companion" checked></label>
+  <label class="pair">显示按键提示<input type="checkbox" id="showHints" checked></label>
+  <button class="pair" id="showKeys">查看操作说明 <i data-i="next"></i></button>
+  <button class="pair" id="respawn">回到上个落点 <kbd>R</kbd></button>
+  <details><summary>模型与数据来源</summary>
+   <p>广东江门南粤学院 · 0.7 裂隙之夜。校园平面、公开照片、走拍与周边资料综合复原。部分建筑、室内、尺寸、设施和位置为示意。请勿用于实际导航。</p>
+   <p>人形角色取材于 MakeHuman 社区与 VRM Avatar Maker，动作来自 Quaternius。引擎使用 Three.js 与 Rapier。© OpenStreetMap contributors，地物数据依 ODbL 1.0 提供。Contains modified Copernicus Sentinel data 2026.</p>
+   <p>Terrain produced using Copernicus WorldDEM-30 © DLR e.V. 2010-2014 and © Airbus Defence and Space GmbH 2014-2018 provided under COPERNICUS by the European Union and ESA; all rights reserved.</p>
+   <button class="pair" id="legal">开源许可 <i data-i="next"></i></button>
+  </details>
+ </div>
+</section>
+<section class="page" id="keys" hidden><header><h1>操作说明</h1><button class="close" aria-label="关闭操作说明"><i data-i="x"></i></button></header>
+ <div class="scroll">
+  <h2>控制与挑战</h2>
+  <p>进入实景校园或创造漫游后直接移动鼠标转向。Esc 暂停并显示鼠标。窗口不支持锁定时，移到左右边缘可连续转身，按 L 重试锁定。</p>
+  <div class="pair">武器 / 工具　·　星术<span><kbd>Tab</kbd> <kbd>C</kbd></span></div>
+  <div class="pair">连发枪 / 火箭筒 / 法杖<span><kbd>1</kbd> <kbd>2</kbd> <kbd>3</kbd></span></div>
+  <div class="pair">切换武器 / 调整跟随距离<span>滚轮 / Shift + 滚轮</span></div>
+  <div class="pair">释放 / 聚焦 / 闪身<span>左键 / 右键 / <kbd>E</kbd></span></div>
+  <div class="pair">角色与星翼 / 挑战<span><kbd>K</kbd> <kbd>J</kbd></span></div>
+  <h2>看校园</h2>
+  <div class="pair">移动 / 加速 <span><kbd>W A S D</kbd> <kbd>Shift</kbd></span></div>
+  <div class="pair">转动 / 拉近拉远 <span>移动鼠标 / Shift + 滚轮</span></div>
+  <div class="pair">地标 / 和路人交谈 <span><kbd>U</kbd> <kbd>Y</kbd></span></div>
+  <div class="pair">伙伴姿势 / 专属动作 <span><kbd>I</kbd> <kbd>O</kbd></span></div>
+  <div class="pair">第一、第三人称 / 飞行 <span><kbd>V</kbd> <kbd>F</kbd></span></div>
+  <div class="pair">跳跃或升高 / 飞行下降 <span><kbd>空格</kbd> <kbd>Q</kbd></span></div>
+  <div class="pair">地图 / 回到上个落点 <span><kbd>M</kbd> <kbd>R</kbd></span></div>
+  <div class="pair">锁定鼠标 / 释放 <span><kbd>L</kbd> <kbd>Esc</kbd></span></div>
+  <div class="pair">日夜 / 隐藏界面 / 保存画面 <span><kbd>N</kbd> <kbd>H</kbd> <kbd>P</kbd></span></div>
+  <p>点地图上的圆点前往对应地点，也可点空白处选择「飞到这里」。进入深水区自动游泳，按空格可以跃出水面。</p>
+  <h2>动手试试</h2>
+  <p>按 Tab 进入工具栏，1 选择手形。单击或对准后按 E 拿起物件。按 E 拿篮球可以捧在手里，滚轮调距离，再点一次放下。按住左键也能直接拖动。拿着物件按 G 抛出，点线表示预估轨迹。</p>
+  <p>按 2 选拆解魔方，点墙面、门窗或围网，局部拆开。按 3 到 7 选择篮球、木箱、砖块、木板或路锥，再点落点放置。绿色预览可放置，红色表示空间不足。T 旋转 15°，Shift + T 旋转 90°。</p>
+  <div class="pair">撤销最近操作 / 复原所有改动<span><kbd>Z</kbd> <i data-i="reset"></i></span></div>
+  <p>地面、水体、主要道路和部分背景物件会保留。互动只在本次打开期间有效，关闭后自动还原。</p>
+  <h2>裂楼与入侵</h2>
+  <p>在「裂楼试验场」对准钟楼，左键挥杖将整楼劈开。2 换彗星，Z 撤销，R 重建。自由漫游中，可编辑建筑只会局部破开。</p>
+  <p>「丧尸入侵」里，靠近光核恢复能量或生命。Q 放霜环，冻结后再用彗星或裂空斩触发破冰。G 释放超新星，E 闪身，空格跳过领主的冲击圈。每波结束三选一强化。</p>
+  <h2>投篮接力</h2><p>按 J 选投篮接力。到绿色区域时按空格或单击，入网后自动换位。连续命中、空心入网和远投有加分。最后一球在计时结束前出手即可。</p><h2>星术与挑战</h2><p>按 J 选玩法，按 C 切换工具与星术。星术栏中，1 星陨、2 雷链、3 风眼、4 霜华、5 星跃。选择后点击场景施放。施法能积累能量，蓄满后按 G 释放星雨。风眼聚集、霜华冰封后，接雷链或星陨有额外效果。挑战中按 J 暂停。</p><h2>装备与实验台</h2>
+  <p>按 8 选引力手套，按住左键聚拢物件，拖动后松开。按 9 选共振环，点一下可让周围的物件弹起。按 0 选凝时晶体，点击定住物件，再点一次继续运动。</p>
+  <p>按 X 在常速和四分之一速间切换。在「积木塔与骨牌」按 B 推第一张，或用 1 点击单张骨牌。实验台可以用 1 拉动摆球、弹簧球和布面。复原按钮可让所有装置归位。</p>
+  <div class="row labButtons"><button id="practice" class="primary">物理练习区 <i data-i="next"></i></button><button id="lab" class="primary">物理实验台 <i data-i="next"></i></button></div>
+ </div>
+</section>
+<section class="page" id="ask" hidden><header><h1>复原整个场景？</h1><button class="close" aria-label="取消"><i data-i="x"></i></button></header><p>放置的物件和碎块会清空，原有建筑和物件恢复。视角和位置保留。</p><div class="row"><button class="close secondary">取消</button><button class="primary" id="yes">全部复原</button></div></section>
+<section class="page" id="licenses" hidden><header><h1>开源许可</h1><button aria-label="关闭" class="close"><i data-i="x"></i></button></header><pre class="scroll" id="notices"></pre></section>
+</div>
+<div id="loading">
+ <div id="splash"></div><div class="loadBox"><svg viewBox="0 0 40 40"><path d="M2 36V18a18 18 0 0136 0v18h-6V18a12 12 0 00-24 0v18zM12 36V18a8 8 0 0116 0v18h-5V18a3 3 0 00-6 0v18z"/></svg><h1>南粤学院</h1><p>校园漫游</p><div id="track"><b id="progress"></b></div><small id="loadText">正在读取校园模型</small></div>
+</div>
+<script type="text/plain" id="district">/*DISTRICT*/</script>
+<script type="text/plain" id="outer">/*OUTER*/</script>
+<script type="text/plain" id="land">/*LAND*/</script>
+<script type="text/plain" id="skyField">/*SKYFIELD*/</script>
+<script type="text/plain" id="natural">/*NATURAL*/</script>
+<script type="text/plain" id="actors">/*ACTORS*/</script>
+<script type="text/plain" id="data">/*DATA*/</script>
+<script>/*CODE*/</script>
+</body></html>

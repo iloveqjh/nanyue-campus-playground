@@ -1,0 +1,29 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>南粤学院 · 一期空间模型</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#e9eeeb;color:#1e3937;font:14px "Microsoft Yahei",sans-serif;overflow:hidden}canvas{display:block;touch-action:none}
+header,nav,aside,footer,#pins,#info{position:fixed;z-index:2}header{top:18px;left:20px;background:#ffffffe6;padding:12px 16px;border-radius:14px;pointer-events:none}
+h1{font-size:25px;letter-spacing:2px;margin:0 0 6px;font-weight:650}small{font-size:12px;color:#526965;letter-spacing:1px}
+nav,aside,#info{display:flex;background:#fffffff2;box-shadow:0 5px 24px #27443d19;border:1px solid #fff;border-radius:15px;padding:5px;gap:3px}
+nav{bottom:27px;left:50%;transform:translateX(-50%);white-space:nowrap}button{background:none;color:inherit;cursor:pointer;font:inherit;border:0;border-radius:10px;padding:10px 13px}
+button:disabled{opacity:.38;cursor:default}button:not(.on):enabled:hover{background:#edf3ef}button.on{background:#235c55;color:white}
+aside{right:25px;top:25px;flex-direction:column;font-size:13px}
+aside button{text-align:left}aside button:before{content:'○';margin-right:9px}aside button.on:before{content:'●';color:#81dac3}aside button.on{color:#234d47;background:#edf4f1}
+footer{left:23px;bottom:27px;background:#ffffffd9;padding:7px 12px;border-radius:10px;font-size:12px;line-height:1.8;color:#435752;pointer-events:none}
+#pins{inset:0;pointer-events:none}#pins span{position:absolute;transform:translate(-50%,-100%);font-size:12px;background:#ffffffed;box-shadow:0 1px 5px #253d3924;border-radius:5px;padding:3px 7px;white-space:nowrap}
+#pins span:after{content:"";position:absolute;left:50%;top:100%;height:8px;width:1px;background:#586f69}
+#info{left:30px;top:106px;padding:13px 17px;line-height:1.75;display:none;max-width:235px}#info button{padding:0 0 0 16px}
+@media(max-width:1280px){footer{display:none}nav{max-width:96vw;overflow:auto}button{padding:9px 10px}}
+@media(max-width:600px){header{left:15px;top:18px}h1{font-size:19px}small{font-size:10px}aside{right:10px;top:12px;font-size:11px}aside button{padding:7px}nav{font-size:12px;bottom:14px}nav button{padding:9px 6px}#info{left:12px;top:80px;font-size:12px}}
+
+.tools{display:flex;gap:5px;pointer-events:auto;margin-top:10px}
+select{color:#184638;border:0;border-radius:7px;padding:7px 4px;background:#edf3ef;font:12px "Microsoft Yahei",sans-serif;cursor:pointer}#walk{width:166px}#light{width:113px}
+body.night header,body.night nav,body.night aside,body.night footer{background:#132235eb;color:#e6ecf1;border-color:#59778955}
+body.night small{color:#a9c2d9}body.night button:not(.on):enabled:hover{color:#1d4e46}body.night nav button.on{background:#277972}
+#info{top:151px} @media(max-width:600px){header{left:9px;top:10px;padding:9px}aside{right:7px;top:10px}#walk{width:103px}#light{width:68px}select{font-size:11px}#info{top:121px}}
+</style>
+<header><h1>南粤学院</h1><small>一期实景模型 0.3　/　示意比例</small><div class="tools"><select id="light" aria-label="照明"><option value="0">日景</option><option value="1">夜景</option><option value="2">夜景 · 熄景观灯</option></select><select id="walk" aria-label="按录像选机位"><option value="">录像机位</option></select></div></header>
+<div id="pins"></div><div id="info"></div>
+<aside><button id="names" class="on">建筑标注</button><button id="veg" class="on">示意树木</button><button id="clay">白模建筑</button><button id="route">轨迹示意</button><button id="phase">C 区与体育场</button></aside>
+<nav></nav><footer>拖动旋转 · 右键平移 · 滚轮缩放<br>点选建筑查看楼名与估计层数</footer>
+<script>/*BUNDLE*/</script></html>

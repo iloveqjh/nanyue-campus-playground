@@ -1,0 +1,59 @@
+{
+  "version": 1,
+  "editor": "AvatarEditor",
+  "name": "",
+  "body": {
+    "gender": 0,
+    "age": 0.5,
+    "muscle": 0.56,
+    "weight": 0.425,
+    "race": {
+      "asian": 0.88,
+      "caucasian": 0.1,
+      "african": 0.02
+    }
+  },
+  "skin": {
+    "tone": 0.156,
+    "color": null
+  },
+  "eyes": "brown",
+  "face": {
+    "noseWidth": -0.24,
+    "noseTip": -0.14,
+    "headLength": -0.19,
+    "chinWidth": -0.21,
+    "lips": -0.138,
+    "mouthWidth": -0.091,
+    "eyeSize": 0.2,
+    "cheekbones": -0.14
+  },
+  "hair": {
+    "style": "toigo_blunt_bob_with_bangs",
+    "color": "#241c2b"
+  },
+  "eyebrows": "eyebrow005",
+  "eyebrowHeight": 0.92,
+  "moustache": null,
+  "beard": null,
+  "glasses": null,
+  "hat": null,
+  "outfit": "male_casualsuit05",
+  "top": null,
+  "bottom": null,
+  "shoes": "shoes02",
+  "makeup": {
+    "eyeshadow": {
+      "amount": 0,
+      "color": "#7a5a8c"
+    },
+    "lips": {
+      "amount": 0,
+      "color": "#a8323e"
+    },
+    "nails": {
+      "amount": 0,
+      "color": "#b0283a"
+    }
+  }
+}

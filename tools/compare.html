@@ -1,0 +1,119 @@
+<!doctype html>
+<html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src data:; media-src blob:; style-src 'unsafe-inline'; script-src 'unsafe-inline'">
+<title>南粤校园漫游 · 实景对照</title>
+<style>
+*{box-sizing:border-box}body{--hi:#c5f3da;margin:0;background:#0d1719;color:#ecf6f1;font:15px/1.5 system-ui,'Microsoft YaHei',sans-serif}
+main{max-width:min(1600px,calc((100svh - 199px)*1.778));min-width:min(840px,100%);margin:auto;padding:0 clamp(12px,2vw,30px) 14px}
+header,nav,footer,.jump{display:flex;align-items:center}header,footer{justify-content:space-between;gap:15px}header{height:72px}
+h1{display:flex;gap:10px;align-items:center;font-size:19px;line-height:1.2;font-weight:650;letter-spacing:.045em;margin:0}svg{width:26px;height:26px;stroke:currentColor;fill:none;stroke-width:1.7}
+h1 svg{color:var(--hi);width:29px;height:29px}button{font:inherit;cursor:pointer;background:transparent;color:inherit;border:none;white-space:nowrap}
+button:focus-visible,input:focus-visible{outline:2px solid #f4da85;outline-offset:-3px}
+.jump{gap:6px;border:1px solid #ffffff25;border-radius:9px;padding:4px}
+.jump button{font-size:13px;padding:6px 12px;color:#c4d0cd;border-radius:6px}
+.jump button.on{background:#364744;color:white}
+figure{--split:44%;position:relative;margin:0;width:100%;aspect-ratio:16/9;overflow:hidden;border-radius:12px;background:#1d292d;user-select:none;isolation:isolate}
+figure img,figure canvas{position:absolute;object-fit:cover;display:block;width:100%;height:100%;pointer-events:none}
+#gaitPlay{position:absolute;z-index:6;right:14px;bottom:14px;font-size:14px;padding:9px 16px;background:#112122e0;border:1px solid #ffffff59;border-radius:24px}
+#old{clip-path:inset(0 calc(100% - var(--split)) 0 0)}
+input{opacity:0;position:absolute;inset:0;z-index:5;cursor:ew-resize;touch-action:pan-y;margin:0;width:100%;height:100%}
+input:focus-visible~#bar svg{outline:3px solid #fad485}
+#bar{position:absolute;left:var(--split);width:2px;height:100%;background:white;box-shadow:0 0 5px #0008;transform:translateX(-50%);display:grid;align-items:center;justify-content:center}
+#bar svg{color:#1c2829;width:42px;height:42px;border-radius:50%;background:white;padding:6px;box-shadow:0 1px 9px #0004}
+figure span{position:absolute;top:18px;left:18px;color:white;background:#112122cb;border:1px solid #ffffff36;padding:4px 13px;font-size:13px;border-radius:100px}
+#after{left:auto;right:18px;color:#0d2c29;background:var(--hi)}[hidden]{display:none!important}
+footer{padding-top:18px}h2{font-size:23px;margin:0;font-weight:600}h2 small{font-size:13px;vertical-align:middle;margin-left:9px;color:#acc0bb;font-weight:500}
+p{font-size:14px;margin:5px 0 0;color:#afc0c0}nav{gap:12px;flex-shrink:0}#pos{font:14px monospace;color:#d1dede}
+nav button{display:grid;place-items:center;width:42px;height:42px;background:#213032;border:1px solid #ffffff1f;border-radius:50%}
+nav button:hover,.jump button:hover{background:#37524f}
+#row{display:flex;overflow-x:auto;gap:8px;margin:18px 0 0;padding:0 0 6px;scrollbar-width:thin;scrollbar-color:#496360 transparent}
+#row button{border-radius:7px;border:1px solid #ffffff20;padding:7px 13px;color:#a5bbb8;font-size:14px}
+#row button[aria-current=true]{background:var(--hi);color:#143b2c}
+@media(max-width:700px){h1{font-size:15px;gap:5px}h1 svg{width:19px}header{height:58px;gap:4px}.jump button{padding:4px 7px;font-size:12px}.jump{gap:2px}
+figure span{font-size:11px!important;left:9px;top:9px;padding:2px 9px}#after{right:9px}#bar svg{width:32px;height:32px}
+h2{font-size:17px}h2 small{font-size:12px}footer{align-items:flex-start;gap:8px}p,#row button{font-size:13px}nav{gap:6px}nav button{width:34px;height:34px}#pos{font-size:12px}}
+@media(max-height:540px) and (orientation:landscape){main{min-width:0;max-width:calc(164svh - 145px)}header{height:46px}footer{padding-top:7px}#row{margin-top:10px}p{display:none}h2{font-size:17px}nav button{height:34px;width:34px}}
+</style>
+<main>
+ <header>
+  <h1><svg viewBox="0 0 28 28" aria-hidden="true"><path d="M2 22 13 4h2l11 18h-8l-4-7-4 7zM9 22l-3-5m16 0-3 5"/></svg>南粤校园漫游</h1>
+  <div class="jump"><button id="left">调整前</button><button id="slide" class="on">拖动对照</button><button id="right">实景版</button></div>
+ </header>
+ <figure id="photo"><img id="now" alt=""><img id="old" alt=""><canvas id="gait" width="1280" height="720" hidden></canvas><button id="gaitPlay" hidden>播放跑姿</button><span id="before">调整前</span><span id="after">实景版</span>
+  <input type="range" id="scrub" min="0" max="100" step=".1" value="44" aria-label="拖动分隔线，左右对比画面">
+  <div id="bar"><svg viewBox="0 0 30 30"><path d="m10 9-6 6 6 6m10-12 6 6-6 6"/></svg></div></figure>
+ <footer>
+  <div aria-live="polite"><h2><span id="subject"></span><small id="kind"></small></h2><p id="note"></p></div>
+  <nav><button id="prev" aria-label="上一处"><svg viewBox="0 0 28 28"><path d="m17 6-8 8 8 8"/></svg></button><span id="pos"></span><button id="next" aria-label="下一处"><svg viewBox="0 0 28 28"><path d="m11 6 8 8-8 8"/></svg></button></nav>
+ </footer>
+ <div id="row" role="group" aria-label="选择机位"></div>
+</main>
+<script>
+const scenes=/*SCENES*/,by=id=>document.getElementById(id)
+let index=0,split=44
+const video=document.createElement('video'),play=by('gaitPlay'),film=by('gait'),frame=film.getContext('2d',{alpha:false})
+video.muted=video.loop=video.playsInline=true
+function move(){
+ if(video.readyState<2||play.hidden)return
+ const x=Math.round(1280*Number(by('scrub').value)/100)
+ frame.drawImage(video,0,720,1280,720,0,0,1280,720)
+ if(x>0)frame.drawImage(video,0,0,x,720,0,0,x,720)
+ film.hidden=false
+}
+function tick(){
+ if(video.paused||play.hidden)return
+ move()
+ requestAnimationFrame(tick)
+}
+play.onclick=async()=>{
+ if(!video.paused){video.pause();play.textContent='继续播放';return}
+ try{
+  if(!video.src){
+   const src=scenes[index].movie
+   const bytes=Uint8Array.fromBase64?Uint8Array.fromBase64(src):Uint8Array.from(atob(src),c=>c.charCodeAt(0))
+   video.src=URL.createObjectURL(new Blob([bytes],{type:'video/mp4'}))
+  }
+  await video.play()
+  if(play.hidden){video.pause();return}
+  play.textContent='暂停';tick()
+ }catch{film.hidden=true;play.textContent='重试播放'}
+}
+function compare(val){
+ const n=Math.min(100,Math.max(0,+val))
+ by('photo').style.setProperty('--split',n+'%')
+ by('bar').hidden=n===100||!n
+ by('before').hidden=n<24
+ by('after').hidden=n>76
+ by('left').classList.toggle('on',n===100)
+ by('right').classList.toggle('on',!n)
+ by('slide').classList.toggle('on',n>0&&n<100)
+ if(n>1&&n<99)split=n
+ by('scrub').value=n
+ if(!film.hidden)move()
+}
+const buttons=scenes.map((s,i)=>{
+ const b=document.createElement('button')
+ b.textContent=s.label==='湖心广场'?'广场 · '+s.kind:s.label
+ b.onclick=()=>view(i);by('row').append(b)
+ return b
+})
+function view(i){
+ index=(i+scenes.length)%scenes.length
+ const s=scenes[index]
+ video.pause()
+ if(video.readyState)video.currentTime=0
+ play.textContent='播放跑姿';play.hidden=!s.movie;film.hidden=true
+ by('old').src=s.frames[0];by('now').src=s.frames[1]
+ by('old').alt=s.label+'调整前';by('now').alt=s.label+'实景版'
+ for(const k of ['label','kind','note'])by(k==='label'?'subject':k).textContent=s[k]
+ by('pos').textContent=String(index+1).padStart(2,'0')+' / '+scenes.length
+ buttons.forEach((b,i)=>b.setAttribute('aria-current',String(i===index)))
+ const btn=buttons[index],row=by('row')
+ row.scrollLeft+=btn.getBoundingClientRect().left-row.getBoundingClientRect().left-row.clientWidth/2+btn.clientWidth/2
+}
+by('left').onclick=()=>compare(100);by('right').onclick=()=>compare(0);by('slide').onclick=()=>compare(split)
+by('scrub').oninput=e=>compare(e.target.value)
+by('next').onclick=()=>view(index+1);by('prev').onclick=()=>view(index-1)
+onkeydown=e=>{if(e.target===by('scrub'))return;if(e.key==='ArrowRight')view(index+1);if(e.key==='ArrowLeft')view(index-1)}
+view(0);compare(split)
+</script></html>

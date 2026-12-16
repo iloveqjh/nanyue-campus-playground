@@ -1,0 +1,9 @@
+# Optional processing and cinematics. The game build needs only npm ci.
+numpy
+scipy
+imageio-ffmpeg
+Pillow
+# Optional geographic processing
+requests
+pyproj
+rasterio

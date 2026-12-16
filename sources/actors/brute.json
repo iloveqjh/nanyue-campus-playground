@@ -1,0 +1,50 @@
+{
+  "version": 1,
+  "editor": "AvatarEditor",
+  "name": "",
+  "body": {
+    "gender": 1,
+    "age": 0.67,
+    "muscle": 0.95,
+    "weight": 0.76,
+    "race": {
+      "african": 0,
+      "asian": 0,
+      "caucasian": 1
+    }
+  },
+  "skin": {
+    "tone": 0.62,
+    "color": "#56395c"
+  },
+  "eyes": "lightblue",
+  "face": {},
+  "hair": {
+    "style": "short02",
+    "color": "#251d34"
+  },
+  "eyebrows": "eyebrow001",
+  "eyebrowHeight": 0.8,
+  "moustache": null,
+  "beard": null,
+  "glasses": null,
+  "hat": null,
+  "outfit": null,
+  "top": "rehmanpolanski_viking_tunic",
+  "bottom": "rehmanpolanski_viking_pants",
+  "shoes": "rehmanpolanski_viking_boots",
+  "makeup": {
+    "eyeshadow": {
+      "amount": 0,
+      "color": "#7a5a8c"
+    },
+    "lips": {
+      "amount": 0,
+      "color": "#a8323e"
+    },
+    "nails": {
+      "amount": 0,
+      "color": "#b0283a"
+    }
+  }
+}

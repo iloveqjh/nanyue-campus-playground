@@ -1,0 +1,35 @@
+name: campus
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  offline:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 24
+          cache: npm
+          cache-dependency-path: package-lock.json
+      - run: npm ci --no-audit --no-fund
+      - run: npm run ci
+      - run: node tools/compare.cjs
+      - run: npm run models
+      - uses: actions/upload-artifact@v4
+        with:
+          name: campus-offline
+          path: |
+            dist/*.html
+            LICENSE
+            licenses/
+            PLAY.md
+          if-no-files-found: error
+          retention-days: 7

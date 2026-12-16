@@ -1,0 +1,56 @@
+{
+  "version": 1,
+  "editor": "AvatarEditor",
+  "name": "",
+  "body": {
+    "gender": 1,
+    "age": 0.53,
+    "muscle": 0.48,
+    "weight": 0.42,
+    "race": {
+      "asian": 0.88,
+      "caucasian": 0.1,
+      "african": 0.02
+    }
+  },
+  "skin": {
+    "tone": 0.265,
+    "color": null
+  },
+  "eyes": "brown",
+  "face": {
+    "headWidth": -0.12,
+    "headLength": 0.13,
+    "mouthWidth": -0.13,
+    "chinWidth": 0.1,
+    "noseWidth": -0.15
+  },
+  "hair": {
+    "style": "cortu_short_messy_hair",
+    "color": "#2b201d"
+  },
+  "eyebrows": "eyebrow004",
+  "eyebrowHeight": 0.92,
+  "moustache": null,
+  "beard": null,
+  "glasses": "spamrakuen_sagerfrogs_glasses_03",
+  "hat": null,
+  "outfit": "male_casualsuit01",
+  "top": null,
+  "bottom": null,
+  "shoes": "shoes02",
+  "makeup": {
+    "eyeshadow": {
+      "amount": 0,
+      "color": "#7a5a8c"
+    },
+    "lips": {
+      "amount": 0,
+      "color": "#a8323e"
+    },
+    "nails": {
+      "amount": 0,
+      "color": "#b0283a"
+    }
+  }
+}

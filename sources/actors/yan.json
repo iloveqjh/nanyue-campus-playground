@@ -1,0 +1,59 @@
+{
+  "version": 1,
+  "editor": "AvatarEditor",
+  "name": "",
+  "body": {
+    "gender": 1,
+    "age": 0.512,
+    "muscle": 0.624,
+    "weight": 0.5,
+    "race": {
+      "asian": 0.88,
+      "caucasian": 0.1,
+      "african": 0.02
+    }
+  },
+  "skin": {
+    "tone": 0.246,
+    "color": null
+  },
+  "eyes": "brown",
+  "face": {
+    "noseDepth": 0.215,
+    "noseWidth": -0.105,
+    "headWidth": 0.17,
+    "headLength": 0.145,
+    "chinWidth": 0.227,
+    "chinProminent": 0.213,
+    "cheekbones": 0.088,
+    "lips": -0.34
+  },
+  "hair": {
+    "style": "short04",
+    "color": "#2a2125"
+  },
+  "eyebrows": "eyebrow008",
+  "eyebrowHeight": 0.92,
+  "moustache": null,
+  "beard": null,
+  "glasses": "spamrakuen_sagerfrogs_glasses_03",
+  "hat": null,
+  "outfit": null,
+  "top": "toigo_fisherman_sweater",
+  "bottom": "cortu_cargo_pants",
+  "shoes": "toigo_ankle_boots_male",
+  "makeup": {
+    "eyeshadow": {
+      "amount": 0,
+      "color": "#7a5a8c"
+    },
+    "lips": {
+      "amount": 0,
+      "color": "#a8323e"
+    },
+    "nails": {
+      "amount": 0,
+      "color": "#b0283a"
+    }
+  }
+}

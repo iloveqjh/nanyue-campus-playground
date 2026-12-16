@@ -1,0 +1,37 @@
+{
+  "name": "nanyue-campus-playground",
+  "version": "0.7.1",
+  "description": "Offline interactive Guangdong Jiangmen Nanyue campus study",
+  "scripts": {
+    "build": "node build.cjs",
+    "test": "node check.mjs && node meshWalk.mjs",
+    "scene": "python pack.py",
+    "qa": "node build.cjs --qa",
+    "test:input": "node pilot-qa.cjs && node input-qa.cjs && node hand-qa.cjs && node cast-qa.cjs && node gear-qa.cjs && node stroll-qa.cjs",
+    "test:rift": "node rift-qa.cjs && node gate-qa.cjs && node horde-qa.cjs && node endless-qa.cjs && node course-qa.cjs",
+    "test:hour": "node stress.mjs --hour",
+    "test:browser": "node build.cjs --qa && node e2e.cjs && node water-test.cjs && node build.cjs && node e2e.cjs --final && node responsive.cjs --final",
+    "test:perf": "node build.cjs --qa && node perf.cjs && node mix.cjs && node rift-perf.cjs",
+    "test:physics": "node test-grip.mjs && node test-realism.mjs && node test-basket.mjs",
+    "test:companions": "node test-kin.mjs",
+    "test:tour": "node visit-qa.cjs && node court-qa.cjs && node impact-qa.cjs && node collapse-qa.cjs && node family-qa.cjs",
+    "test:release": "node mouselook-qa.cjs && node small-screen.cjs && node release-qa.cjs && node court-qa.cjs --final && node family-qa.cjs --final && node e2e.cjs --final && node responsive.cjs --final",
+    "compare": "node tools/compare.cjs && node compare-qa.cjs",
+    "models": "node tools/export-family.mjs",
+    "test:club": "node club-check.mjs",
+    "ci": "npm test && npm run test:club && npm run test:companions -- --quick && npm run build"
+  },
+  "type": "commonjs",
+  "dependencies": {
+    "@dimforge/rapier3d-compat": "0.21.0",
+    "three": "0.180.0",
+    "yuka": "0.7.8"
+  },
+  "devDependencies": {
+    "esbuild": "0.28.2",
+    "playwright": "1.65.1",
+    "three-mesh-bvh": "0.10.1"
+  },
+  "private": true,
+  "license": "MIT"
+}
