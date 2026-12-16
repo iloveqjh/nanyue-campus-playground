@@ -44,4 +44,4 @@
 
 浏览器允许本地存储时，本机保留偏好、角色和挑战记录。换浏览器、移动文件或清理数据可能看不到原记录。场景编辑只在本次打开期间保留。大范围物理活动或旧显卡出现卡顿，先将设置里的画面质量调成均衡或流畅，也可关掉校园路人。建议先用电脑游玩。
 
-本作品为非官方的校园学习项目。宿舍、门店和教学空间里缺乏实拍依据的细节是样板布置。挑战与试验塔为虚构。了解资料来源请打开设置或查阅 [开发记录](docs/DEVLOG.md)、[地理资料](licenses/REGION.txt) 和 [伙伴说明](licenses/COMPANION.txt)。
+本作品为非官方的校园学习项目。宿舍、门店和教学空间里缺乏实拍依据的细节是样板布置。挑战与试验塔为虚构。了解资料来源请打开设置或查阅 [开发记录](https://github.com/iloveqjh/nanyue-campus-playground/blob/main/docs/DEVLOG.md)、[地理资料](licenses/REGION.txt) 和 [伙伴说明](licenses/COMPANION.txt)。

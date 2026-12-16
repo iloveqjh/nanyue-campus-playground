@@ -4,7 +4,6 @@ import {chromium} from 'playwright'
 import {FloatType} from 'three'
 import {HDRLoader} from 'three/addons/loaders/HDRLoader.js'
 import fs from 'node:fs'
-import path from 'node:path'
 import {execFileSync} from 'node:child_process'
 const materials=['brick_wall_09','concrete_pavement','clean_asphalt','grass_ground','leafy_grass','grey_plaster_02','chinese_hackberry_bark','fine_grained_wood','brick_pavement','granular_concrete','denim_fabric','metal_plate_02','concrete_tiles_02','dry_ground_rocks','dry_river_pebbles','grass_path_2','gravel_concrete_03']
 const skies=[
@@ -19,6 +18,7 @@ if(process.argv.includes('--fetch')){
  execFileSync('python',['tools/haven.py',...args],{stdio:'inherit'})
 }
 const browser=await chromium.launch({channel:'msedge',headless:true})
+const filenames=JSON.parse(fs.readFileSync('tools/surface-files.json','utf8'))
 const stats=[]
 const blobs=[]
 const push=(name,b64)=>{
@@ -29,8 +29,7 @@ const push=(name,b64)=>{
 try{
  const page=await browser.newPage()
  for(const id of materials){
-  const file=JSON.parse(fs.readFileSync(root+id+'.json','utf8'))
-  const src=['Diffuse','nor_gl','arm'].map(key=>fs.readFileSync(root+path.basename(file[key]['1k'].jpg.url),'base64'))
+  const src=filenames[id].map(name=>fs.readFileSync(root+name,'base64'))
   const [albedo,normal,average]=await page.evaluate(async ({src,id})=>{
    const n=768,can=document.createElement('canvas')
    can.width=n;can.height=n

@@ -47,6 +47,33 @@ npm run test:perf
 
 前四条使用场景包或真实骨架做数值检查。长测为 60 Hz 的加速物理模拟。浏览器测试需要本机 Edge。页面测试与性能测试分开运行，以免争抢 GPU。可设置环境变量 FINAL_FILE 指向已经改名的正式文件。playthrough.cjs、quest-qa.cjs、cycle-qa.cjs、editable-qa.cjs 和 viewport-qa.cjs 可按修改范围单独执行。部分挑战测试会控制输入、选取波次或调出机位，战绩只表示逻辑可以走通。
 
+## 使用 Release 素材离线复建
+
+[下载页](https://github.com/iloveqjh/nanyue-campus-playground/releases/tag/v0.7.1-club.1) 的 SHA256SUMS 用来校验压缩包和独立成品。原始素材请解压到独立目录，按下列说明复制对应子目录。保留包内的许可文件。重新生成会改写缓存，请在自己的开发分支或副本中操作。
+
+| 素材包 | 放在哪儿 | 操作 |
+| --- | --- | --- |
+| surface-kit.zip | 合并 sources/haven 到同名目录 | 在有 Edge 的电脑执行 `node tools/natural.mjs`。本地文件索引在 tools/surface-files.json，顺序为底色、法线、ARM |
+| avatar-kit.zip | 合并 sources 到同名目录 | 安装 requirements.txt 的 Python 处理依赖，依次执行 `python tools/avatars.py`、`node tools/shade-actors.mjs`。已有 VRM 时跳过在线组装 |
+| landscape-kit.zip | 合并 sources/terrain 到同名目录，sentinel 留作参考 | `python tools/district.py` 读取波段缓存。外围高程重采样另需相应的 DEM 数据，日常构建直接读取 cache/outer.gz |
+| companions.zip | 任意目录 | Blender 导入 actors 下的 GLB。修改伙伴源码后用 `npm run models` 重新生成 dist/ensemble |
+| model-history.zip | 单独解压 | 用仓库 modeling/studio/src 更新包内 src。在新目录运行 `.\rebuild.ps1 -Blender "Blender可执行文件路径"`。已有 rebuilt 文件会跳过生成，复建请另开空目录 |
+| campus-base.zip | 单独解压 | 其中 Nanyue-v0.5.blend 与 Nanyue-v0.5-night.blend 分别作为 NY05_DAY 和 NY05_NIGHT，二者都需要 |
+| campus-day.blend、campus-night.blend | 任意目录 | 打开展示和编辑成品，不可直接传给仅支持 0.5 的 extract.py |
+
+有了 0.5 底模并设置好下方三个环境变量后，在仓库根目录重新生成游戏主体的 PowerShell 步骤如下。0.7 展示模型另见后文。
+
+```powershell
+foreach ($scene in $env:NY05_DAY,$env:NY05_NIGHT) {
+    & $env:BLENDER -b --factory-startup --disable-autoexec $scene --python-exit-code 1 -P extract.py
+    if ($LASTEXITCODE) { throw "提取失败" }
+}
+python pack.py
+npm run ci
+```
+
+`modeling/early` 是早期独立网页工程，在该目录单独执行 `npm ci` 和 `npm run build` 得到 Nanyue.html。它保留了最初的分区和交互设计。历史归档提到的旧截图、原始走拍或旧发布目录并非当前游戏的构建依赖。
+
 ## 数据来源与重做
 
 下面只在重新制备相应数据时使用。Python 工具按需使用 NumPy、SciPy、Pillow、imageio-ffmpeg。遥感工具还需 rasterio、pyproj、requests。Blender 专用脚本由 Blender 自带的 Python 执行。完整离线构建已经包含打好的数据。
