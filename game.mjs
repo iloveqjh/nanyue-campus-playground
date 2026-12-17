@@ -113,6 +113,7 @@ class Game{
    b.onclick=()=>this.setTool(i)
    by('slots').append(b)
   }
+  by('snowToggle').onclick=()=>this.toggleSnow()
   by('motion').onclick=()=>this.motion()
   by('lab').onclick=()=>this.go(this.stops.findIndex(s=>s.name==='物理实验台'))
   by('time').onclick=()=>{by('sunPanel').hidden=!by('sunPanel').hidden}
@@ -180,6 +181,18 @@ class Game{
   by('motion').classList.toggle('active',this.rate!==1)
   by('motion').setAttribute('aria-pressed',String(this.rate!==1))
   this.say(this.rate===1?'恢复常速':'慢动作 · X 恢复',1.12)
+ }
+ toggleSnow(){
+  const u=this.world.u
+  this.snowOn=!this.snowOn
+  u.snowCover.value=this.snowOn?1:0
+  this.tour.weather(by('cloudCover').value)
+  const b=by('snowToggle')
+  b.setAttribute('aria-pressed',String(this.snowOn))
+  b.textContent=this.snowOn?'❄ 雪景已开 · Shift+N':'❄ 开启雪景 · Shift+N'
+  b.classList.toggle('active',this.snowOn)
+  this.world.invalidate();this.needsRender=true
+  this.say(this.snowOn?'想象雪景已开启':'已切回无雪天气',2)
  }
  setTime(amount){
   this.targetTime=amount;by('light').value=Math.round(amount*100)
@@ -510,7 +523,7 @@ class Game{
    if(k==='KeyR')this.go(this.location)
    if(k==='KeyL')this.capture()
    if(k==='KeyH')this.showUI(this.userHidden)
-   if(k==='KeyN')this.setTime(this.targetTime<.24?.51:this.targetTime<.74?1:0)
+   if(k==='KeyN'){if(e.shiftKey)this.toggleSnow();else this.setTime(this.targetTime<.24?.51:this.targetTime<.74?1:0)}
    if(k==='KeyX')this.motion()
    if(k==='KeyT'&&this.slot>=3&&this.slot<7){
     this.rotation=(this.rotation+(e.shiftKey?Math.PI*.5:Math.PI/12))%(2*Math.PI)
@@ -840,6 +853,7 @@ class Game{
    }
    const active=this.sim.vel.lengthSq()>1.1||this.items.held||this.elapsed-this.lastInput<.43||this.frames%6===0
    this.effect.update(this.sceneTime,dt*this.rate)
+   this.world.snowfall=!!this.snowOn&&!this.cast.active&&this.stops[this.location]?.zone!=="室内"
    this.stats=this.world.draw(this.sceneTime,this.items.edits.changed,active||this.effect.live||this.lab.active&&!this.lab.suspended)
    this.frames++;this.needsRender=false
    if(!this.until||now-this.until>714){

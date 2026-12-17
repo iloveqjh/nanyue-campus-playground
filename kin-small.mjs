@@ -17,13 +17,15 @@ export function smallFriends(skin,kit,t,spec){
   const leg='step_'+side(k),x=k*(egg?.144:.155),y=.074
   bone(leg,root,x,.305,.004)
   bone('sole_'+side(k),leg,x,y,.004)
-  pipe((v,q)=>[leg,'sole_'+side(k),T.MathUtils.clamp((.305-q.y)/.231,0,1)],tones(cream,bird?0xdd702f:honey),[[x,.377,.002,.072],[x,.258,0,bird?.046:.097],[x,.128,-.003,bird?.038:.067],[x,.076,0,.046]],14,15)
-  paws('sole_'+side(k),[x,.071,.049],bird?0xf29539:mouse||monkey?bark:egg?0x965f3d:0xffe1a1,.95)
+  if(!egg)pipe((v,q)=>[leg,'sole_'+side(k),T.MathUtils.clamp((.305-q.y)/.231,0,1)],tones(cream,bird?0xdd702f:honey),[[x,.377,.002,.072],[x,.258,0,bird?.046:.097],[x,.128,-.003,bird?.038:.067],[x,.076,0,.046]],14,15)
+  if(!egg)paws('sole_'+side(k),[x,.071,.049],bird?0xf29539:mouse||monkey?bark:egg?0x965f3d:0xffe1a1,.95)
   const arm='fin_'+side(k)
   const r=bottle?.287:tea?.313:bird||egg?.317:swirl?.356:soy?.259:.262
   const y0=egg?.557:drink?.684:swirl?.483:.624
   bone(arm,root,k*r,y0,.039)
-  if(bird||egg){
+  if(egg){
+   blob(arm,gradient(0xf1ab38,0xffdc73),[k*(r+.023),y0-.045,.052],[.061,.082,.053],[0,0,-k*.35],20)
+  }else if(bird){
    const ivoryWing=egg?cream:topaz
    for(let j=0;j<4;j++){
     blob(arm,gradient(0xf4af43,ivoryWing),[k*(r+.052+.017*j),y0-.067-.012*j,.118-.071*j],[.087,.178-.015*j,.077],[j*.125-.17,-k*.298,-k*(.017+j*.034)],21)
@@ -60,8 +62,19 @@ export function smallFriends(skin,kit,t,spec){
       [k*.197,high+.702-j*.044,z-.078+j*.05,.068-j*.029,.049-j*.031],
       [k*.161,high+.752-j*.064,z-.057+j*.051,.002,.002]],30,24)
     }
+   }else if(mouse){
+    // A single cupped ear, continuous from the rose inner bowl around the lip to the back.
+    const profile=[[.001,.008],[.26,.014],[.51,.031],[.655,.054],[.703,.071],
+     [.74,.087],[.80,.091],[.885,.077],[.95,.051],[1,.008],[.989,-.028],
+     [.922,-.058],[.79,-.083],[.56,-.103],[.32,-.114],[.001,-.121]]
+    const yaw=k*.32,cy=Math.cos(yaw),sy=Math.sin(yaw)
+    skin.grid(52,profile.length-1,(u,v,i,j)=>{
+     const [r,d]=profile[j],a=u*tau,dx=.234*r*Math.cos(a),dy=.229*r*Math.sin(a)
+     const tint=j<5?mix(0xcb6155,0xffba9c,.66*r+.23*Math.sin(a)*r):mix(0xe69b36,0xffe781,.54+dy*1.83)
+     skin.pt([k*.307+cy*dx+sy*d,high+.24+dy,z-.061+cy*d-sy*dx],tint,ear,null,.115)
+    },true,true)
    }else{
-    const x=mouse?.283:.346,r=mouse?.193:.151,y=high+(mouse?.251:.067)
+    const x=.346,r=.151,y=high+.067
     blob(ear,headTint,[k*x,y,z-.084],[r,r,.083],[0,k*.491,0],32)
     blob(ear,gradient(0xc76448,0xffacab),[k*(x+.011),y+.004,z-.036],[r*.735,r*.718,.046],[0,k*.491,0],28)
     ring(ear,hi,[k*(x+.024),y+.001,z-.02],r*.778,r*.777,.014,[0,k*.491,0],.19)
@@ -81,7 +94,9 @@ export function smallFriends(skin,kit,t,spec){
   bone('tail',root,0,.419,-.18)
   for(let j=-3;j<=3;j++){
    const a=j*.351
-   blob('tail',gradient(0x258976,j%2?0xf49b44:cream),[Math.sin(a)*.245,.436+.141*Math.cos(a),-.341],[.083,.297,.09],[-.882,0,-a],22)
+   const edge=Math.abs(j)/3
+   // Upright warm-gold fan, with shorter outer feathers and an amber base.
+   blob('tail',gradient(0xd77d2b,j%2?0xffc14d:0xffdc72),[Math.sin(a)*.215,.557-.084*edge,-.343-.055*edge],[.074,.263-.058*edge,.071],[-.63-.06*edge,0,-a*.71],24)
   }
  }else{
   for(const k of signs)blob(b,gradient(0xf6c883,cream),[k*.059,high-.073,z+w*.856],[.116,.09,.087],[.1,k*.15,0],24)
@@ -92,17 +107,23 @@ export function smallFriends(skin,kit,t,spec){
   if(bunny){
    blob('tail',ivory,[0,.331,-.335],[.145,.123,.142])
    blossom('ear_l',[.206,high+.317,.12],.079)
+  }else if(mouse){
+   bone('tail_tip','tail',.469,.18,-.47)
+   pipe(v=>['tail','tail_tip',ss(v,.35,.73)],tones(0xd88650,0xf29795),
+    [[0,.317,-.223,.024],[.124,.226,-.382,.021],[.321,.137,-.459,.018],
+     [.469,.18,-.47,.016],[.548,.328,-.462,.014],[.559,.504,-.41,.012],
+     [.638,.58,-.337,.01],[.709,.542,-.275,.007],[.718,.491,-.26,.001]],56,14,1)
   }else{
    const tip=[]
    for(let j=0;j<=32;j++){
     const a=j/32
-    tip.push([.546*Math.sin(a*pi*.78),.32-.222*Math.sin(a*5.124)+.19*a,-.23-.364*Math.sin(a*pi*.712),monkey?.05-.011*a:.027-.014*a])
+    tip.push([.546*Math.sin(a*pi*.78),.32-.222*Math.sin(a*5.124)+.19*a,-.23-.364*Math.sin(a*pi*.712),.05-.011*a])
    }
-   pipe('tail',tones(lo,mouse?0xd97377:bark),tip,36,12)
+   pipe('tail',tones(lo,bark),tip,36,12)
   }
  }
  cheek(b,[.221,high-.057,z+w*.729],.053,0xf89869,.823)
- if(mouse||monkey)collar(root,.604,.028,.304,.306,monkey?0xc1432b:0x447da0)
+ if(mouse||monkey)collar(root,.604,.025,mouse?.335:.304,mouse?.34:.306,monkey?0xc1432b:0x447da0)
 }
 
 function buildEgg(skin,kit){

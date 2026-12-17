@@ -28,8 +28,8 @@ export class CampusTour{
  }
  weather(value){
   const {world}=this.g,wet=value==='wet'
-  world.u.overcast.value=wet?.816:Number(value)
-  world.u.wetGround.value=wet?1:0
+  world.u.overcast.value=this.g.snowOn?.67:wet?.816:Number(value)
+  world.u.wetGround.value=wet&&!this.g.snowOn?1:0
   world.invalidate()
   world.probeLight=-2;world.probeFace=-1;this.g.needsRender=true
  }

@@ -3,6 +3,7 @@ import {icon} from './icons.mjs'
 import {clamp} from './packet.mjs'
 const by=id=>document.getElementById(id),tau=Math.PI*2
 const labels={S:'南教学楼',N:'北教学楼',LAB:'实验楼',LIB:'图书馆',ACT:'学生活动中心',ADM:'行政服务中心',AX:'A 区食堂',BX:'B 区食堂'}
+const tourNotes={'A1 便利店':'沿街店招和宿舍外廊','学生活动中心':'架空球场与玻璃翼','自度桥':'桥名匾额和红色斜撑','行政服务中心':'入口门楣与檐灯','图书馆前':'从湖畔步道看图书实训楼','教学湖':'沿湖看立德树人标识'}
 const zones=['全部','湖畔','生活街','运动区','室内','周边']
 const dist=(x,y,p)=>Math.hypot(x-p.x,y-p.z)
 export class CampusMap{
@@ -52,7 +53,7 @@ export class CampusMap{
   by('filters').querySelectorAll('button').forEach(b=>b.classList.toggle('active',this.zone===b.textContent))
   this.visible=this.game.stops.filter(item=>(!this.game.tourMode||!gameStop(item))&&(this.zone==='全部'||item.zone===this.zone))
   if(this.zone==='运动区'||this.zone==='全部'){
-   const first=this.game.tourMode?['校园鸟瞰','湖心广场','主入口','图书馆前','A1 便利店','A5 穿廊','食堂扶梯','粉紫篮球场','田径场','B 区食堂']:['湖心广场','物理练习区','物理实验台','积木塔与骨牌','A5 穿廊','粉紫篮球场','校园鸟瞰']
+   const first=this.game.tourMode?['校园鸟瞰','湖心广场','主入口','图书馆前','自度桥','A1 便利店','A5 穿廊','食堂扶梯','粉紫篮球场','田径场','B 区食堂']:['湖心广场','物理练习区','物理实验台','积木塔与骨牌','A5 穿廊','粉紫篮球场','校园鸟瞰']
    const rank=s=>{const i=first.indexOf(s.name);return i<0?first.length:i}
    this.visible.sort((a,b)=>rank(a)-rank(b))
   }
@@ -61,6 +62,8 @@ export class CampusMap{
    const b=document.createElement('button');b.dataset.id=item.id
    if(item.id===this.game.location)b.className='here'
    b.innerHTML='<img alt="" src="'+this.images[item.preview]+'"><div><b>'+item.name+'</b><small>'+item.zone+' · '+(item.name==='教学湖'?'游泳':item.mode===2?'飞行':item.zone==='室内'?'示意空间':item.mode===1?'第一人称':'步行')+'</small></div>'+icon('next')
+   const tourNote=tourNotes[item.name]
+   if(tourNote&&this.game.tourMode){const caption=b.querySelector('small');caption.textContent+= ' · '+tourNote;b.title=tourNote}
    b.onclick=()=>this.game.go(item.id)
    root.append(b)
   }

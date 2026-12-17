@@ -4,9 +4,13 @@
 
 从 A1 便利店出发，沿湖走到图书馆，按 **N** 看同一条路入夜。想试试物理和小游戏，可以在创造漫游里按 **J** 跑一局「湖畔折返」。这是广东江门南粤学院的非官方学生项目。
 
-[下载离线游戏 · 约 27 MB](https://github.com/iloveqjh/nanyue-campus-playground/releases/download/v0.7.1-club.1/campus-play.zip)　·　[看作品短片](https://github.com/iloveqjh/nanyue-campus-playground/releases/download/v0.7.1-club.1/campus-film.mp4)　·　[操作手册](PLAY.md)　·　[全部素材与校验文件](https://github.com/iloveqjh/nanyue-campus-playground/releases/tag/v0.7.1-club.1)
+[下载新版游戏 · 约 40 MB](https://github.com/iloveqjh/nanyue-campus-playground/releases/download/v0.7.1-club.2/campus-play.zip)　·　[看作品短片](https://github.com/iloveqjh/nanyue-campus-playground/releases/download/v0.7.1-club.1/campus-film.mp4)　·　[操作手册](PLAY.md)　·　[首版建模与素材归档](https://github.com/iloveqjh/nanyue-campus-playground/releases/tag/v0.7.1-club.1)
 
-![游戏场景日景](art/day1.webp)
+**[社团版第 2 版 · 栗子、小麦与自度桥](https://github.com/iloveqjh/nanyue-campus-playground/releases/tag/v0.7.1-club.2)**　按 **K** 选「森林伙伴」看挥手舞和摇尾，按 **M** 到自度桥，按 **Shift + N** 看雪景。试玩包内含 13 组新旧对照和两只伙伴的 GLB。
+
+[新版 20 个伙伴 · 200 段动作](https://github.com/iloveqjh/nanyue-campus-playground/releases/download/v0.7.1-club.2/companions.zip) · [试玩与验收](docs/CLUB2.md) · [校验文件](https://github.com/iloveqjh/nanyue-campus-playground/releases/download/v0.7.1-club.2/SHA256SUMS)
+
+![自度桥夜景，左为预览 03，右为本版](docs/club2/bridge.jpg)
 
 **第一次玩**　完整解压游戏包，用电脑上的 Edge 或 Chrome 打开「南粤校园漫游.html」。点击进入，移动鼠标转向，WASD 行走，Esc 暂停，M 看地图，F 飞行，V 切视角，K 选角色。内置 44 个实景点位、3 个创作实验点、6 个校园人物和 20 个伙伴。游戏运行不依赖服务器或在线地图。
 
@@ -21,7 +25,9 @@ npm run build
 
 建议使用 Node.js 24 或 26。打开 `dist/南粤校园漫游.html`。首次安装需要联网。仓库含运行缓存，单改游戏无需安装 Blender、下载素材大包或申请 API 密钥。改完源码重新构建，再刷新页面。
 
-## 按用途下载 0.7.1 社团版
+## 建模与素材下载
+
+伙伴模型已更新到第 2 版。Blender 工程、影片和其余基础素材仍使用首版归档，本次自度桥新增细节在网页游戏的 [桥景模块](zidu-bridge.mjs) 中。
 
 | 想做什么 | 下载 | 里面有什么 |
 | --- | --- | --- |
@@ -29,9 +35,9 @@ npm run build
 | 看建模成果 | [日夜图册](https://github.com/iloveqjh/nanyue-campus-playground/releases/download/v0.7.1-club.1/gallery.html) · [画面对照](https://github.com/iloveqjh/nanyue-campus-playground/releases/download/v0.7.1-club.1/comparison.html) | 下载后浏览器打开，分别有 89 对机位和 19 组开发对照 |
 | 从旧版本重新生成 | [0.4 输入与 0.5 构建包](https://github.com/iloveqjh/nanyue-campus-playground/releases/download/v0.7.1-club.1/model-history.zip) · [0.5 日夜底模](https://github.com/iloveqjh/nanyue-campus-playground/releases/download/v0.7.1-club.1/campus-base.zip) | 历史工程、建模脚本、校验程序和中间文件 |
 | 导入其他引擎 | [早期校园 GLB](https://github.com/iloveqjh/nanyue-campus-playground/releases/download/v0.7.1-club.1/campus-early.glb) | 早期范围的通用模型，不含后续新增地形与动态玩法 |
-| 做角色动画 | [人物源文件](https://github.com/iloveqjh/nanyue-campus-playground/releases/download/v0.7.1-club.1/avatar-kit.zip) · [伙伴 GLB](https://github.com/iloveqjh/nanyue-campus-playground/releases/download/v0.7.1-club.1/companions.zip) | 13 套 VRM 与预设、共享动作库，另有 20 个伙伴共 200 段动作 |
+| 做角色动画 | [人物源文件](https://github.com/iloveqjh/nanyue-campus-playground/releases/download/v0.7.1-club.1/avatar-kit.zip) · [伙伴 GLB](https://github.com/iloveqjh/nanyue-campus-playground/releases/download/v0.7.1-club.2/companions.zip) | 13 套 VRM 与预设、共享动作库，另有 20 个伙伴共 200 段动作 |
 | 改材质或外围 | [表面与天光](https://github.com/iloveqjh/nanyue-campus-playground/releases/download/v0.7.1-club.1/surface-kit.zip) · [区域数据](https://github.com/iloveqjh/nanyue-campus-playground/releases/download/v0.7.1-club.1/landscape-kit.zip) | 材质、HDR、遥感裁片与衍生数据，使用前阅读 [来源](licenses/REGION.txt) |
-| 校验下载 | [SHA256SUMS](https://github.com/iloveqjh/nanyue-campus-playground/releases/download/v0.7.1-club.1/SHA256SUMS) | 对照文件名与 SHA-256，Windows 可用 `Get-FileHash 文件名` |
+| 校验首版归档 | [SHA256SUMS](https://github.com/iloveqjh/nanyue-campus-playground/releases/download/v0.7.1-club.1/SHA256SUMS) | 对照文件名与 SHA-256，Windows 可用 `Get-FileHash 文件名` |
 
 ## 从哪里开始改
 

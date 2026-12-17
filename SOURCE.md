@@ -49,7 +49,7 @@ npm run test:perf
 
 ## 使用 Release 素材离线复建
 
-[下载页](https://github.com/iloveqjh/nanyue-campus-playground/releases/tag/v0.7.1-club.1) 的 SHA256SUMS 用来校验压缩包和独立成品。原始素材请解压到独立目录，按下列说明复制对应子目录。保留包内的许可文件。重新生成会改写缓存，请在自己的开发分支或副本中操作。
+[新版游戏与伙伴](https://github.com/iloveqjh/nanyue-campus-playground/releases/tag/v0.7.1-club.2) 和 [首版素材](https://github.com/iloveqjh/nanyue-campus-playground/releases/tag/v0.7.1-club.1) 各自的 SHA256SUMS 用来校验压缩包和独立成品。原始素材请解压到独立目录，按下列说明复制对应子目录。保留包内的许可文件。重新生成会改写缓存，请在自己的开发分支或副本中操作。
 
 | 素材包 | 放在哪儿 | 操作 |
 | --- | --- | --- |

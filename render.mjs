@@ -1,4 +1,5 @@
 import * as T from 'three'
+import {makeSnow} from './snow-weather.mjs'
 import {region} from './landscape.mjs'
 import {loadCampus,clamp} from './packet.mjs'
 import * as S from './surface.mjs'
@@ -72,7 +73,8 @@ export class Studio{
   Object.assign(u,maps.irradiance(r.getContext()))
   u.weave={value:maps.weave};u.brushed={value:maps.brushed}
   u.surfaces={value:maps.surfaces};u.skies={value:maps.skies}
-  u.skyYaw={value:maps.yaw};u.overcast={value:.18};u.wetGround={value:0}
+  u.skyYaw={value:maps.yaw};u.overcast={value:.18};u.wetGround={value:0};u.snowCover={value:0}
+  this.snow=makeSnow();this.scene.add(this.snow.points);this.snowfall=false
   const land=new T.DataTexture(new Uint8Array(maps.land),512,512,T.RGFormat)
   land.magFilter=land.minFilter=T.LinearFilter
   land.needsUpdate=true
@@ -135,7 +137,9 @@ export class Studio{
    const glass=type===0&&/^NY_/.test(name)&&rough<.2&&metal>.4&&glow>.2
    ar.set([...rgb(s),glass?2:surfaceType(name,type,metal,rough)],i*4)
    ar.set([...rgb(e),glow],(1024+i)*4)
-   ar.set([day,metal,rough,name==='互动'?1:glass?-1:0],(2048+i)*4)
+   // Some legacy glass panes use opaque shading. Keep their finish, skip snow.
+   const flag=glass?-1:/玻璃|水面/.test(name)?-.25:name==='互动'?1:0
+   ar.set([day,metal,rough,flag],(2048+i)*4)
   }
   this.colors.needsUpdate=true
  }
@@ -295,7 +299,11 @@ export class Studio{
   u.tick.value=t;r.info.reset()
   if(this.island)this.islandPass()
   else this.campusPass(t,edits,active)
+  const flakes=this.snow.points
+  flakes.visible=!this.island&&this.snowfall
+  if(flakes.visible)this.snow.update(camera,t,r.domElement.height,u.dark.value)
   r.setRenderTarget(this.frame);r.render(this.scene,camera)
+  flakes.visible=false
   r.setRenderTarget(null);r.render(this.postScene,this.flat)
   this.frameCount++
   return r.info.render

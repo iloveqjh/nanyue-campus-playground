@@ -6,7 +6,7 @@ const pi=Math.PI
 const {smoothstep:ss}=T.MathUtils
 export const fours={
  // shoulders, pelvis depth, head anchor, width, color pair
- pup:[.47,.315,[0,.721,.324],.303,0xe99936,0xffdc70],
+ pup:[.49,.333,[0,.748,.352],.29,0xe99936,0xffdc70],
  cat:[.422,.316,[0,.661,.327],.301,0xe78b42,0xffdf75],
  pig:[.433,.306,[0,.589,.352],.358,0xff9864,0xffd577],
  elephant:[.523,.316,[0,.781,.356],.391,0xd18c47,0xffdc80],
@@ -42,7 +42,7 @@ function fourLegged(skin,kit,t,[H,Z,head,wx,lo,hi]){
  const torso='pelvis',face='head'
  bone(face,torso,...head)
  // A rounded back and a single continuous underside from chest to rump.
- const R=H*(pony?.469:ele?.63:.655),D=Z+.217
+ const R=H*(pony?.469:ele?.63:pup?.558:.655),D=Z+(pup?.194:.217)
  form(torso,(u,v,q)=>{
   const z=(q[2]+.082)/D,x=q[0]/wx
   const spot=(cow||cat)&&v>.39
@@ -57,14 +57,26 @@ function fourLegged(skin,kit,t,[H,Z,head,wx,lo,hi]){
  for(const k of signs){
   for(const j of signs){
    const front=j>0,id=(front?'fore':'rear')+side(k),leg='leg_'+id,paw='paw_'+id
-   const x=k*half,z=j*Z-.052,S=ele?1.239:pony?.813:.91,ank=.074*S
+   const x=k*half,z=j*Z-.052,S=ele?1.239:pony?.813:pup?1.065:.91,ank=.074*S
    bone(leg,torso,x,H,z)
    bone(paw,leg,x,ank,z+.007)
    const joint=(v,q)=>[leg,paw,T.MathUtils.clamp((H-q.y)/(H-ank),0,1)]
-   pipe(joint,tones(hi,lo),[[x,H+.122,z,.002],[x,H+.085,z,.096*S,.121*S],[x,H+.028,z,.139*S,.165*S],[x,H-.024,z,.147*S,.177*S],
+   if(pup){
+    form((v,q)=>[leg,paw,1-ss(q[1],ank,H)],gradient(0xf4b655,0xffdb72),[x,0,z],
+     [[ank-.016,.004,.004],[ank,.07,.07,.012],[.208,.096,.104,-.012],
+      [.34,.13,.147,front?0:-.026],[.447,.143,.16],[.546,.118,.133],[.602,.074,.074],[.62,.001,.001]],32,28)
+   }else pipe(joint,tones(hi,lo),[[x,H+.122,z,.002],[x,H+.085,z,.096*S,.121*S],[x,H+.028,z,.139*S,.165*S],[x,H-.024,z,.147*S,.177*S],
     [x,H*.692,z-(front?0:.031),.128*S,.14*S],
     [x,H*.422,z-.012,.088*S,.096*S],[x,ank+.043,z,.077*S],[x,ank,z+.019,.063*S],[x,ank-.011,z+.031,.013]],27,22)
-   paws(paw,[x,ank,z+.025],pony||cow?0x75462c:ele?0xefbe77:pig?0xb96245:pup?0xf8d58d:cream,S,pony||cow||pig)
+   paws(paw,[x,ank,z+.025],pony||cow?0x75462c:ele?0xefbe77:pig?0xb96245:pup?0xffdfa6:cream,S,pony||cow||pig)
+   if(pup){
+    // Keep the contact plane of the existing paw. The larger pads show on a lifted foot.
+    const pad=gradient(0x9c5040,0xd7806e)
+    blob(paw,pad,[x,.017,z+.014],[.061,.017,.049],null,28)
+    for(const s of signs)blob(paw,pad,[x+.034*s,.017,z-.009],[.031,.015,.028],null,18)
+    for(let a=-1;a<=1;a++)
+     blob(paw,0xd98876,[x+a*.062,.012,z+.131-.018*Math.abs(a)],[.028,.012,.035],[0,.12*a,0],17)
+   }
   }
  }
  const ty=H+R*.258,tz=-D+.021
@@ -81,11 +93,17 @@ function fourLegged(skin,kit,t,[H,Z,head,wx,lo,hi]){
  }else if(pony||cow||ele){
   pipe('tail',pony?0x733b2c:lo,[[0,ty,tz,.05],[0,ty+.012,tz-.115,pony?.108:.027],[.035,ty-.14,tz-.229,pony?.086:.017],[.066,ty-.252,tz-.253,.039]],21,14)
   for(const k of [-1,0,1])pipe('tail',tones(0x773b26,0x532f26),[[.048,ty-.156,tz-.235,.008],[.05+.023*k,ty-.231,tz-.261,.045],[.083+.042*k,ty-.326,tz-.281,.044],[.061+.066*k,Math.max(.063,ty-.438),tz-.306,.002]],17,12)
+ }else if(pup){
+  bone('tail_tip','tail',0,ty+.244,tz-.223)
+  pipe(v=>['tail','tail_tip',ss(v,.37,.8)],v=>mix(mix(lo,hi,v),ivory,ss(v,.64,.76)),
+   [[0,ty,tz+.09,.046],[0,ty+.035,tz-.067,.069],[0,ty+.124,tz-.18,.073],
+    [0,ty+.244,tz-.223,.079],[0,ty+.353,tz-.201,.068],[.012,ty+.43,tz-.136,.045],
+    [.029,ty+.476,tz-.062,.002]],38,22)
  }else{
   const dz=cat?-.288:-.21
   pipe('tail',v=>v>.68?mix(lo,cream,ss(v,.689,.747)):mix(hi,lo,(cat?.77:.28)*(.5+.5*Math.cos(33*v))),
    [[0,ty,tz+.07,.04],[0,ty+.013,tz-.067,.087],[.015,ty+.126,tz+dz,.084],
-    [.058,ty+.273,tz+dz*1.1,.078],[.087,ty+.398,tz+dz*.696,pup?.101:.076],[.106,ty+.417,tz+dz*.205,.044],[.115,ty+.406,tz+dz*.097,.005]],35,22)
+    [.058,ty+.273,tz+dz*1.1,.078],[.087,ty+.398,tz+dz*.696,.076],[.106,ty+.417,tz+dz*.205,.044],[.115,ty+.406,tz+dz*.097,.005]],35,22)
  }
  const w=ele?.382:cat?.334:capy?.287:.311,d=pony?.291:w*.929
  form(face,fur,head,[[-w*.877,.001,.001],[-w*.751,w*.651,d*.664,.009],[-.371*w,w*.952,d*.912,.011],[.009,w,d],[w*.496,w*.91,d*.877,-.016],[w*.81,w*.612,d*.656,-.021],[w*.953,w*.001,d*.001,-.027]],40,60)
@@ -137,8 +155,13 @@ function earsAndTrim(skin,kit,t,H,Y,F,w,Z){
   const b='ear_'+side(k),x=k*w*.72
   bone(b,'head',x,Y+.155,F)
   if(pup){
-   pipe(b,tones(0xc07838,0x743821),[[k*.153,Y+.182,F,.063,.039],[k*.247,Y+.195,F+.021,.119,.089],[k*.324,Y+.112,F+.015,.128,.088],[k*.359,Y-.042,F+.032,.155,.074],[k*.345,Y-.17,F+.067,.121,.062],[k*.327,Y-.234,F+.103,.075,.044],[k*.313,Y-.257,F+.104,.003]],32,25,2)
-   for(let j=0;j<2;j++)blob(b,j?0xd88346:0xe19354,[k*(.37-j*.031),Y-.153+j*.048,F+.134-j*.027],[.023,.031,.009],[0,k*.56,k*.21],15)
+   const tip='ear_tip_'+side(k)
+   bone(tip,b,k*.354,Y-.048,F+.019)
+   pipe(v=>[b,tip,ss(v,.32,.81)],tones(0xcb8242,0x803b24),
+    [[k*.162,Y+.153,F-.04,.059,.036],[k*.248,Y+.193,F-.029,.086,.073],
+     [k*.315,Y+.124,F-.01,.109,.068],[k*.348,Y-.025,F+.012,.141,.061],
+     [k*.366,Y-.159,F+.064,.163,.074],[k*.365,Y-.254,F+.108,.124,.068],
+     [k*.345,Y-.295,F+.128,.063,.039],[k*.339,Y-.304,F+.135,.002,.002]],44,30,2)
   }else if(ele){
    for(const i of [0,1]){
     const r=i?.716:1

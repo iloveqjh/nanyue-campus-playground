@@ -23,13 +23,13 @@ function clearBox(campus,transform,offset,half){
   c.box=c.geo.boundingBox;c.runs=campus.metadata.cells[c.id].runs=result.after.runs;c.dist=distances(c.runs)
  }
 }
-export function tile(campus,name,shape,transform,solid,material){
+export function tile(campus,name,shape,transform,solid,material,type=1){
  const geo=shape.mesh().applyMatrix4(transform)
  const mesh=new T.Mesh(geo,material)
  mesh.matrixAutoUpdate=false;mesh.name=name
  const runs=[0,0,0,0,solid,geo.index.count-solid,0,0],id=campus.cells.length
- const cell={id,geo,mesh,box:geo.boundingBox,type:1,runs,dist:distances(runs),collider:null,dirty:false}
- campus.metadata.cells.push({type:1,bb:[...cell.box.min.toArray(),...cell.box.max.toArray()],runs})
+ const cell={id,geo,mesh,box:geo.boundingBox,type,runs,dist:distances(runs),collider:null,dirty:false}
+ campus.metadata.cells.push({type,bb:[...cell.box.min.toArray(),...cell.box.max.toArray()],runs})
  mesh.userData.cell=cell;campus.cells.push(cell);campus.solids.add(mesh)
 }
 function salon(s,P,wood,steel,bulb){

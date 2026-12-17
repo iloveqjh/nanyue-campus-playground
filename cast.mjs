@@ -599,6 +599,8 @@ export class Cast {
    center-=rig.crouch*(four?.076:.051)
    dist=(this.home?H*1.723:this.zoom?1.339:H*2.317+.16)+depth
    dist+=swell
+   // Leave room for the swinging tail when rotating the full-body preview.
+   if(!this.home&&!this.zoom&&rig.pet.shape==='pup'){dist+=.34;width+=.36}
    width=this.zoom?1.49:this.tryFinish&&!this.home?3.88:this.home?1.713:2.761
   }
   if(rig.temper&&!this.zoom){

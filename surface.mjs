@@ -281,7 +281,7 @@ flat varying int materialKey;
 uniform sampler2D sprays;
 uniform highp sampler2D palette, shadowA, shadowB, lamps, lampGrid, reflectMap;
 uniform mat4 sunA, sunB, reflectMatrix;
-uniform float mapSize, bigSize, mirror, reflectOn, wetGround, island;
+uniform float mapSize, bigSize, mirror, reflectOn, wetGround, island, snowCover;
 uniform vec3 eye;
 uniform vec4 focus,fieldSource;
 uniform vec3 fieldTint;
@@ -492,6 +492,17 @@ void main(){
  fill=mix(fill,mix(vec3(.236,.225,.223),vec3(.766,.791,.831),up),cloud);
  vec3 daylight=mix(vec3(1.188,1.073,.915),vec3(1.825,.766,.349),amber)*(1.-dark)*(1.-.934*cloud);
  float cover=openSky(p+geometryNormal*.815+vec3(0.,.32,0.));
+ if(snowCover>.01 && island<.5 && spec.w>=0. && kind!=1 && kind!=2 && kind!=9 && kind!=13 && geometryNormal.y>.35){
+  float slope=smoothstep(.42,.89,geometryNormal.y);
+  float snowPatch=noise(p.xz*.41)*.72+noise(p.xz*1.49)*.28;
+  float exposure=smoothstep(.32,.83,cover);
+  float edge=smoothstep(.3,.66,snowPatch);
+  float dust=snowCover*slope*exposure*mix(.35,.96,edge);
+  vec3 powder=mix(vec3(.64,.74,.83),vec3(.91,.95,.97),edge);
+  albedo=mix(albedo,powder,dust);
+  spec.z=mix(spec.z,.81,dust);
+  specPow=mix(specPow,17.,dust);
+ }
  float ambient=mix(.476,.997,smoothstep(.04,.967,cover));
  if(kind==5||kind==9)ambient=mix(1.,ambient,.523);
  fill*=ambient;
