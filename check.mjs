@@ -38,7 +38,12 @@ test('translucent shop windows retain their own collider and the existing street
  assert.equal(windows.length,5)
  for(const pane of windows){
   const p=pane.box.getCenter(new V()),n=new V().fromBufferAttribute(pane.geo.attributes.normal,0).normalize()
-  // At the centre the ray hits a transom or door stile before the glass.
+  // The central span at the residences is now an opening. Test a remaining sidelight.
+  if(pane.mesh.name.includes('入口')){
+   p.set(0,0,0)
+   for(let i=0;i<4;i++)p.add(new V().fromBufferAttribute(pane.geo.attributes.position,i))
+   p.multiplyScalar(.25)
+  }
   const start=p.clone().addScaledVector(n,.118).add(new V(n.z*.304,.511,-n.x*.304))
   launch(start,true)
   const hit=sim.ray(start,n.negate(),.18,true)

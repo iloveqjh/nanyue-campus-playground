@@ -19,7 +19,8 @@
     "compare": "node tools/compare.cjs && node compare-qa.cjs",
     "models": "node tools/export-family.mjs",
     "test:club": "node club-check.mjs",
-    "ci": "npm test && npm run test:club && npm run test:companions -- --quick && npm run build"
+    "test:campus": "node hall-test.mjs && node bridge-pass.mjs && node classroom05-check.mjs",
+    "ci": "npm test && npm run test:campus && npm run test:club && npm run test:companions -- --quick && npm run build"
   },
   "type": "commonjs",
   "dependencies": {

@@ -1,6 +1,8 @@
 import * as T from 'three'
 import {basketballRig} from './basket.mjs'
 import {crown} from './botany.mjs'
+import {addClassrooms} from './classroom05.mjs'
+import {openHalls} from './residence-shell.mjs'
 import {dressBridge} from './zidu-bridge.mjs'
 import {dressRooms} from './interiors.mjs'
 import {dressArcade,cityBicycle} from './street.mjs'
@@ -159,5 +161,7 @@ export function loadCampus(buffer,materials={}){
  dressArcade(campus,materials)
  dressRooms(campus,materials)
  dressBridge(campus,materials)
+ openHalls(campus,materials)
+ addClassrooms(campus,materials)
  return campus
 }

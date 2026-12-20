@@ -138,3 +138,7 @@ body[data-trial=court] #roundPop{top:24%}
  body:not([data-trial]) #arcade,body[data-trial=quest] #arcade{left:calc(var(--g) + 121px);gap:3px}
  #arcade button{width:32px;padding:0;min-width:32px}
 }
+#residenceHint:not([hidden]){position:fixed;z-index:7;pointer-events:none;bottom:21%;left:50%;transform:translateX(-50%);border-radius:12px;background:#0a262add;color:#fff9ea;border:1px solid #fff4;box-shadow:0 4px 16px #0002;padding:9px 16px;font-size:clamp(12px,1.06vw,16px);font-weight:600;white-space:nowrap;max-width:96vw}
+#filters{gap:2px;margin-inline:8px}
+#filters button{font-size:12px}
+body.onFloor :is(#arsenal,#bottom,#moveModes [data-mode="2"],#interaction,#hints){display:none!important}

@@ -1,5 +1,7 @@
 import * as T from 'three'
 import {R,Physics,STEP,FOOT} from './physics.mjs'
+import {Residence} from './residence.mjs'
+import {loadRoomKit} from './room-kit.mjs'
 import {CampusTour} from './tour-mode.mjs'
 import {readSkyLight} from './light-field.mjs'
 import {readSurfaces} from './natural.mjs'
@@ -99,6 +101,7 @@ class Game{
   this.waterfront=new Waterfront(this)
   this.tourMode=false;this.tour=new CampusTour(this)
   this.clock=this.targetTime=0
+  this.residence=new Residence(this,maps.roomKit)
   this.go(0,true)
   this.gear.choose(0,true);this.guide('1 连发枪　2 火箭筒　3 法杖　E 闪身　Tab 工具',6)
  }
@@ -274,14 +277,18 @@ class Game{
   const walk=this.tourMode&&!companion?1:0
   this.location=id;this.mode=stop.mode||walk
   if(this.mode===2)this.lastWalk=walk
-  this.sim.teleport(new V(...stop.p),this.mode===2)
-  if(!this.tourMode){this.items.visit();this.lab.visit()}
+  this.residence.reset()
+  const dest=stop.room!=null?this.residence.direct(this.world.campus.halls[0],4,stop.room):null
+  this.sim.teleport(dest?.pos||new V(...stop.p),this.mode===2)
+  if(!this.tourMode&&!this.sim.indoor){this.items.visit();this.lab.visit()}
   this.sim.refresh()
-  this.yaw=this.face=this.student.yaw=stop.yaw;this.pitch=stop.pitch
+  this.yaw=this.face=this.student.yaw=dest?.yaw??stop.yaw;this.pitch=stop.pitch
   this.actualArm=this.arm=4.73;this.grip=2.31;this.shoulder=0;this.followUntil=-1
   this.world.lastMirror=null;this.world.lastShadow.x=1e4
   this.hover=null;this.cursor.clear();this.world.focus.w=-1
-  if(this.tourMode)this.guide(this.mode===2?'空格上升 · Q 下降 · F 就近落地':companion?this.cast.keyHints()+'　M 校园地图':'M 校园地图　U 地标　F 飞行　N 日夜',4)
+  if(stop.room!=null)this.guide('E 开关门　M 校园地图　N 日夜',3)
+  else if(stop.zone==='宿舍')this.guide('走近按 E 开门，进入电梯后按 1 – 6 选层',5)
+  else if(this.tourMode)this.guide(this.mode===2?'空格上升 · Q 下降 · F 就近落地':companion?this.cast.keyHints()+'　M 校园地图':'M 校园地图　U 地标　F 飞行　N 日夜',4)
   else if(stop.name===exhibitName){
    this.setTool(0);this.guide('按 B 推第一张骨牌 · 拖动木积木 · Z 撤销',7)
   }else if(stop.name==='物理实验台'||stop.name==='物理练习区'){
@@ -295,7 +302,7 @@ class Game{
   this.last=performance.now();this.accum=0;this.needsRender=true
  }
  setMode(mode){
-  if(mode===this.mode)return
+  if(mode===this.mode||this.sim.indoor&&mode===2)return
   const transition=!this.sim.fly&&mode!==2
   if(mode===2){
    this.lastWalk=this.mode
@@ -489,9 +496,10 @@ class Game{
    e.preventDefault()
    if(e.repeat)return
    this.sound.unlock();this.keys.add(k);this.lastInput=this.elapsed
+   if(this.residence.key(k))return
    if(k==='KeyU'){this.tour.toggle();return}
    if(k==='KeyI'||k==='KeyO'){this.cast.act(k);return}
-   if(this.tourMode&&(/^(Tab|Digit[0-9]|Key[CBTXZEG])$/.test(k)))return
+   if((this.tourMode||this.sim.indoor)&&(/^(Tab|Digit[0-9]|Key[CBTXZEG])$/.test(k)))return
    if(k==='KeyY'){this.walkers.hello();return}
    if(k==='KeyK'){this.panel('wardrobe');return}
    if(k==='KeyJ'){this.panel('adventures');return}
@@ -578,7 +586,7 @@ class Game{
    if(!this.locked)canvas.setPointerCapture(e.pointerId)
    const x=this.locked?innerWidth/2:e.clientX,y=this.locked?innerHeight/2:e.clientY
    const k=this.latch={id:e.pointerId,button:e.button,x,y,travel:0,moveObj:false,drag:false}
-   if(this.tourMode)return
+   if(this.tourMode||this.sim.indoor)return
    if(this.course.active){k.course=true;return}
    if(this.gear.active){
     k.gear=true
@@ -762,7 +770,7 @@ class Game{
   this.cursor.clear()
   if(this.userHidden||this.modal)return
   if(this.elapsed>this.guideAge)by('guideLabel').textContent=this.sim.swim?'游泳中 · 空格跃出水面 · F 飞行':''
-  if(this.tourMode)return
+  if(this.tourMode||this.sim.indoor)return
   by('undo').disabled=!this.items.history.length
   const x=this.locked?innerWidth/2:this.mouse.x,y=this.locked?innerHeight/2:this.mouse.y
   const over=this.locked||document.elementFromPoint(x,y)===canvas
@@ -821,7 +829,10 @@ class Game{
     this.arcana.fixed()
     if(this.rift.active&&!this.modal)this.rift.fixed(STEP)
     if(this.course.active&&!this.modal)this.course.fixed(STEP)
-    if(!this.trials.rolling)this.sim.step(cmd,this.gripGoal())
+    if(!this.trials.rolling){
+     this.residence.fixed(STEP)
+     this.sim.step(cmd,this.gripGoal())
+    }
     if(this.court.active)this.court.fixed()
     this.accum-=STEP;steps++
    }
@@ -841,7 +852,7 @@ class Game{
    this.clock+=(this.targetTime-this.clock)*Math.min(1,dt*8.4)
    if(Math.abs(this.targetTime-this.clock)<.002)this.clock=this.targetTime
    this.world.time(this.cast.active?(this.cast.home&&this.cast.intro<0?.328:.847):this.clock)
-   this.items.group.visible=!this.tourMode&&!this.cast.home
+   this.items.group.visible=!this.sim.indoor&&!this.tourMode&&!this.cast.home
    if(this.cast.home)this.contacts.mesh.visible=false
    this.waterfront.update(this.sceneTime)
    if(!this.modal){
@@ -853,7 +864,8 @@ class Game{
    }
    const active=this.sim.vel.lengthSq()>1.1||this.items.held||this.elapsed-this.lastInput<.43||this.frames%6===0
    this.effect.update(this.sceneTime,dt*this.rate)
-   this.world.snowfall=!!this.snowOn&&!this.cast.active&&this.stops[this.location]?.zone!=="室内"
+   this.residence.update()
+   this.world.snowfall=!this.sim.indoor&&!!this.snowOn&&!this.cast.active&&this.stops[this.location]?.zone!=="室内"
    this.stats=this.world.draw(this.sceneTime,this.items.edits.changed,active||this.effect.live||this.lab.active&&!this.lab.suspended)
    this.frames++;this.needsRender=false
    if(!this.until||now-this.until>714){
@@ -875,7 +887,8 @@ class Game{
 async function init(){
  loading('正在展开校园模型',17);await delay()
  const data=by('data')
- const [buf,bank,maps,irradiance,land,outer,district]=await Promise.all([unpack(data.textContent.trim()),loadActors(by('actors').textContent.trim()),readSurfaces(by('natural').textContent.trim()),readSkyLight(by('skyField').textContent.trim()),unpack(by('land').textContent.trim()),unpack(by('outer').textContent.trim()),unpack(by('district').textContent.trim()),R.init()])
+ const [buf,bank,maps,irradiance,land,outer,district,roomKit]=await Promise.all([unpack(data.textContent.trim()),loadActors(by('actors').textContent.trim()),readSurfaces(by('natural').textContent.trim()),readSkyLight(by('skyField').textContent.trim()),unpack(by('land').textContent.trim()),unpack(by('outer').textContent.trim()),unpack(by('district').textContent.trim()),loadRoomKit(by('rooms').textContent.trim()),R.init()])
+ maps.roomKit=roomKit;by('rooms').remove()
  maps.irradiance=irradiance;maps.land=land;maps.outer=outer;maps.district=district
  by('district').remove()
  by('outer').remove()

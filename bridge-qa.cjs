@@ -9,11 +9,11 @@ const dir=process.env.NY_EVIDENCE||'qa/bridge';fs.mkdirSync(dir,{recursive:true}
  }
  const lock=()=>p.waitForFunction(()=>document.pointerLockElement?.id==='view')
  const map=async id=>{await key('m');await click('#destList [data-id="'+id+'"]');await lock();await wait(650)}
- async function walk(direction,goal){
+ async function walk(direction,goal,axis='x'){
   const measure=()=>send(g=>[g.frames,performance.now()])
   const [frame0,t0]=await measure()
   await p.keyboard.down('w')
-  try{await p.waitForFunction(([dir,x])=>window.__game.sim.pos.x*dir>x*dir,[direction,goal],{timeout:60000})}
+  try{await p.waitForFunction(([dir,x,axis])=>window.__game.sim.pos[axis]*dir>x*dir,[direction,goal,axis],{timeout:60000})}
   finally{await p.keyboard.up('w')}
   const [frame1,t1]=await measure()
   console.log('walk sample',frame1-frame0,Math.round(t1-t0)+'ms',((frame1-frame0)*1000/(t1-t0)).toFixed(1)+'fps')
@@ -61,11 +61,26 @@ const dir=process.env.NY_EVIDENCE||'qa/bridge';fs.mkdirSync(dir,{recursive:true}
   await key('Shift+n')
   a.equal(await send(g=>g.world.u.snowCover.value),0)
   await turn(Math.PI/2,-.065)
+  await walk(-1,-24);await shot('approach')
   await walk(-1,-29.47);await shot('far')
+  await walk(-1,-38);await shot('passage')
+  await walk(-1,-54.6);await shot('garden')
+  a.ok((await report()).ground)
   await turn(-Math.PI/2,-.108);await shot('return')
+  await walk(1,-29.94)
+  for(const side of [-1,1]){
+   await turn(side<0?0:Math.PI,-.31)
+   await shot(side<0?'steps-n':'steps-s')
+   await walk(side,105.6+side*14,'z')
+   a.ok((await report()).ground)
+   await turn(side<0?Math.PI:0,.035)
+   await shot(side<0?'bank-n':'bank-s')
+   await walk(-side,105.6+side*.24,'z')
+  }
+  await turn(-Math.PI/2,-.108);await shot('back-on-deck')
   await walk(1,5.9);await shot('exit')
   const end=await report();a.ok(end.pos[0]>5.88&&end.ground);a.equal(end.mode,1)
   a.deepEqual([...errors,...warnings,...requests],[])
-  console.log('PASS bridge crossing, turn and weather')
+  console.log('PASS bridge and arcade both ways, both stair returns, turn and weather')
  }finally{await b.close()}
 })().catch(e=>{console.error(e);process.exitCode=1})

@@ -1,4 +1,5 @@
 // Coordinates in the creator's original local map frame, height is the camera probe above the walkable surface.
+import {residences} from './residence-plan.mjs'
 const nodes=[
  ['湖心广场','湖畔',[23.1,18.1,2.54],0,-.119,'17'],
  ['图书馆前','湖畔',[88,109,2.4],-68,.041,'04'],
@@ -49,7 +50,7 @@ const nodes=[
  ['积木塔与骨牌','运动区',[141,215,1.72],0,-.122,'87',1]
 ]
 export function stops(metadata){
- return nodes.map(([name,zone,raw,degs,pitch,preview,mode=0],id)=>{
+ const result=nodes.map(([name,zone,raw,degs,pitch,preview,mode=0],id)=>{
   const cam=metadata.cams[String(raw).padStart(2,'0')]
   const point=Array.isArray(raw)?[raw[0],raw[2],-raw[1]]:cam[1].slice()
   if(name==='大观音水库'||name==='B 区山林'||name==='北侧施工区'||name==='站校全景'){
@@ -57,4 +58,16 @@ export function stops(metadata){
   }
   return {name,zone,p:point,id,preview,yaw:-degs*Math.PI/180,pitch,mode}
  })
+ const halls=residences(metadata)
+ for(const b of halls)result.push({name:b.id+' 公寓入口',zone:'宿舍',p:b.point(0,1.95,4).toArray(),
+  id:result.length,preview:'room'+result.length,mode:1,yaw:b.yaw,pitch:.021})
+ result.push({name:'南教学楼教室',zone:'室内',p:[5.1,1.76,-10.7],id:result.length,preview:'05',yaw:Math.PI/2,pitch:-.05,mode:1})
+ // Map pins point to A5. The residence layer chooses the actual floor anchor.
+ for(let room=0;room<3;room++){
+  const item={...result[16],id:room?result.length:16,name:['四人间样板','双人间样板','单人间样板'][room],room,zone:'宿舍',
+   p:halls[0].point(0,1.95,4).toArray(),yaw:halls[0].yaw}
+  item.preview='room'+item.id
+  result[item.id]=item
+ }
+ return result
 }

@@ -5,6 +5,7 @@ node_modules/
 __pycache__/
 /cache/*
 !/cache/campus.packet.gz
+!/cache/dorm05.pack.gz
 !/cache/actors.pack.gz
 !/cache/natural.pack
 !/cache/sky-light.gz

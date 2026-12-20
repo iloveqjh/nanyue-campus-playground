@@ -62,7 +62,7 @@ const prefix=final?'release-':'qa-'
   if(locked){await key('l');await wait(230);assert.ok(!await p.evaluate(()=>!!document.pointerLockElement))}
   console.log('PASS WASD, jump, camera drag, first person, free flight and landing')
   await key('m');await confirm('#book')
-  assert.equal(await p.locator('#destList button').count(),47)
+  assert.equal(await p.locator('#destList button').count(),70)
   const missing=await p.locator('#destList img').evaluateAll(a=>a.filter(x=>!x.complete||x.naturalWidth<17).length)
   assert.equal(missing,0)
   await shot('map',true)

@@ -43,13 +43,13 @@ export class CampusTour{
  begin(inPlace=false){
   const g=this.g
   if(g.tourMode)return
-  this.home={id:g.location,spot:g.marker,mode:g.mode,last:g.lastWalk,arm:g.arm,yaw:g.yaw,pitch:g.pitch,
+  this.home={indoor:!!g.sim.indoor,id:g.location,spot:g.marker,mode:g.mode,last:g.lastWalk,arm:g.arm,yaw:g.yaw,pitch:g.pitch,
    pos:g.sim.pos.clone(),gear:g.gear.active?g.gear.index:-1,tool:g.slot,magic:g.arcana.active?g.arcana.id:-1,rate:g.rate}
   const dest=g.currentStop
   this.suspend(true)
   const stay=inPlace&&!gameStop(dest)
   g.go(gameStop(dest)?0:g.location,true)
-  if(stay)this.returnTo(this.home)
+  if(stay&&!this.home.indoor)this.returnTo(this.home)
   g.guide('M 校园地图　U 地标　F 飞行　N 日夜',5)
  }
  returnTo(r){
@@ -70,7 +70,7 @@ export class CampusTour{
   if(!g.tourMode)return
   this.suspend(false)
   g.marker=r.spot;g.go(r.id,true)
-  this.returnTo(r)
+  if(!r.indoor)this.returnTo(r)
   if(g.rate!==r.rate)g.motion()
   if(r.gear>=0)g.gear.choose(r.gear)
   else if(r.magic>=0)g.arcana.choose(r.magic)
@@ -117,7 +117,8 @@ export class CampusTour{
  }
  tick(){
   const g=this.g
-  if(!g.tourMode||!this.on||g.userHidden||g.modal)return
+  this.layer.hidden=!g.tourMode||!this.on||g.sim.indoor||g.userHidden
+  if(this.layer.hidden||g.modal)return
   const cam=g.camera,w=innerWidth,h=innerHeight,aerial=cam.position.y>60
   cam.updateMatrixWorld()
   const candidates=[]

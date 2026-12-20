@@ -158,8 +158,12 @@ export class Physics{
     }
    }
   }
-  load(p,this.fly?26:17)
-  for(const pt of others)load(pt,10)
+  // Upper levels stream their own walls and furniture. Keep the exterior
+  // in the view from balconies without duplicating its old solid mass.
+  if(!this.indoor){
+   load(p,this.fly?26:17)
+   for(const pt of others)load(pt,10)
+  }
   for(const c of this.fixed)if(c.tag!==tag)this.closeCell(c)
   for(const a of this.features)if(a.tag!==tag)this.closeProp(a)
  }
@@ -218,7 +222,12 @@ export class Physics{
   if(dash)this.dashTime-=dt
   const active=this.objects?.activeSites(this.pos)||[]
   this.stream(this.pos,false,active)
-  if(!this.fly){
+  if(this.liftRide){
+   this.vel.set(0,0,0);this.jumped=0;this.grounded=true
+   this.pos.y=this.liftRide.y+FOOT+.021
+   this.body.setNextKinematicTranslation(this.pos)
+   this.view.y=this.pos.y
+  }else if(!this.fly){
    const lake=this.water.height(this.pos.x,this.pos.z)
    const depth=lake-this.pos.y+FOOT
    const wet=depth>.124
@@ -276,9 +285,10 @@ export class Physics{
   }
   if(this.fields)this.fields.step()
   if(this.lab)this.lab.before()
-  if(this.objects)this.objects.before(holdPoint)
+  if(this.objects&&!this.indoor)this.objects.before(holdPoint)
   this.refresh()
-  if(this.objects)this.objects.after(this.events)
+  if(this.objects&&!this.indoor)this.objects.after(this.events)
+  else this.events.drainCollisionEvents(()=>{})
   if(this.lab)this.lab.after()
   this.view.x=this.pos.x;this.view.z=this.pos.z
   this.view.y=this.fly?this.pos.y:this.view.y+(this.pos.y-this.view.y)*(this.grounded?.26:.63)

@@ -1,5 +1,7 @@
 # 0.7 开发和复建
 
+[社团版第 3 版的宿舍、教室与自度桥复建说明](docs/DORM05.md) 包含最新模型下载和测试命令。本页原始校园工程的机位数量和脚本对应首版底模。
+
 ## 运行环境
 
 常规打包只需要 Node.js 和 npm。验收使用 Windows、Node.js 26.13.0 和系统 Edge。锁文件固定 Three.js 0.180.0、Rapier 0.21.0、Yuka 0.7.8、esbuild、Playwright 和 three-mesh-bvh。开发调试页包含测试入口，正式文件在构建时移除该入口。保持源包目录结构，在包根目录执行命令。
@@ -32,6 +34,7 @@ node tools/compare.cjs
 
 ```powershell
 npm test
+npm run test:campus
 npm run test:physics
 npm run test:companions
 npm run test:hour
@@ -49,7 +52,7 @@ npm run test:perf
 
 ## 使用 Release 素材离线复建
 
-[新版游戏与伙伴](https://github.com/iloveqjh/nanyue-campus-playground/releases/tag/v0.7.1-club.2) 和 [首版素材](https://github.com/iloveqjh/nanyue-campus-playground/releases/tag/v0.7.1-club.1) 各自的 SHA256SUMS 用来校验压缩包和独立成品。原始素材请解压到独立目录，按下列说明复制对应子目录。保留包内的许可文件。重新生成会改写缓存，请在自己的开发分支或副本中操作。
+[新版游戏和日夜工程](https://github.com/iloveqjh/nanyue-campus-playground/releases/tag/v0.7.1-club.3)、[第 2 版游戏与伙伴](https://github.com/iloveqjh/nanyue-campus-playground/releases/tag/v0.7.1-club.2) 和 [首版素材](https://github.com/iloveqjh/nanyue-campus-playground/releases/tag/v0.7.1-club.1) 各自的 SHA256SUMS 用来校验压缩包和独立成品。原始素材请解压到独立目录，按下列说明复制对应子目录。保留包内的许可文件。重新生成会改写缓存，请在自己的开发分支或副本中操作。
 
 | 素材包 | 放在哪儿 | 操作 |
 | --- | --- | --- |

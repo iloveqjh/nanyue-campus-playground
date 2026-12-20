@@ -4,15 +4,21 @@
 
 从 A1 便利店出发，沿湖走到图书馆，按 **N** 看同一条路入夜。想试试物理和小游戏，可以在创造漫游里按 **J** 跑一局「湖畔折返」。这是广东江门南粤学院的非官方学生项目。
 
-[下载新版游戏 · 约 40 MB](https://github.com/iloveqjh/nanyue-campus-playground/releases/download/v0.7.1-club.2/campus-play.zip)　·　[看作品短片](https://github.com/iloveqjh/nanyue-campus-playground/releases/download/v0.7.1-club.1/campus-film.mp4)　·　[操作手册](PLAY.md)　·　[首版建模与素材归档](https://github.com/iloveqjh/nanyue-campus-playground/releases/tag/v0.7.1-club.1)
+[离线试玩 · 33 MB](https://github.com/iloveqjh/nanyue-campus-playground/releases/download/v0.7.1-club.3/campus-play.zip)　·　[完整版 · 含日夜 Blender 和宿舍原型](https://github.com/iloveqjh/nanyue-campus-playground/releases/download/v0.7.1-club.3/campus-full.zip)　·　[看作品短片](https://github.com/iloveqjh/nanyue-campus-playground/releases/download/v0.7.1-club.1/campus-film.mp4)　·　[操作手册](PLAY.md)　·　[首版建模与素材归档](https://github.com/iloveqjh/nanyue-campus-playground/releases/tag/v0.7.1-club.1)
 
-**[社团版第 2 版 · 栗子、小麦与自度桥](https://github.com/iloveqjh/nanyue-campus-playground/releases/tag/v0.7.1-club.2)**　按 **K** 选「森林伙伴」看挥手舞和摇尾，按 **M** 到自度桥，按 **Shift + N** 看雪景。试玩包内含 13 组新旧对照和两只伙伴的 GLB。
+**[社团版第 3 版 · 宿舍、教室与自度桥出口](https://github.com/iloveqjh/nanyue-campus-playground/releases/tag/v0.7.1-club.3)**　按 **M → 宿舍 → A5 公寓入口**，走到门前按 **E**，进入电梯按 **4**。在走廊可以参观四人间、双人间和单人间。地图里的「南教学楼教室」有四间教室。自度桥靠楼一端可以直行穿过架空廊，也可以从两侧下桥。
+
+[试玩路线、建模依据与复建](docs/DORM05.md) · [开发日志](docs/DEVLOG.md) · [文件校验](https://github.com/iloveqjh/nanyue-campus-playground/releases/download/v0.7.1-club.3/SHA256SUMS)
+
+![游戏实拍 · 从书桌之间看 A5 四人间与内院](docs/club3/room.jpg)
+
+**[社团版第 2 版 · 栗子、小麦与自度桥](https://github.com/iloveqjh/nanyue-campus-playground/releases/tag/v0.7.1-club.2)**　按 **K** 选「森林伙伴」看挥手舞和摇尾，按 **M** 到自度桥，按 **Shift + N** 看雪景。第 2 版试玩包内含 13 组新旧对照和两只伙伴的 GLB。
 
 [新版 20 个伙伴 · 200 段动作](https://github.com/iloveqjh/nanyue-campus-playground/releases/download/v0.7.1-club.2/companions.zip) · [试玩与验收](docs/CLUB2.md) · [校验文件](https://github.com/iloveqjh/nanyue-campus-playground/releases/download/v0.7.1-club.2/SHA256SUMS)
 
 ![自度桥夜景，左为预览 03，右为本版](docs/club2/bridge.jpg)
 
-**第一次玩**　完整解压游戏包，用电脑上的 Edge 或 Chrome 打开「南粤校园漫游.html」。点击进入，移动鼠标转向，WASD 行走，Esc 暂停，M 看地图，F 飞行，V 切视角，K 选角色。内置 44 个实景点位、3 个创作实验点、6 个校园人物和 20 个伙伴。游戏运行不依赖服务器或在线地图。
+**第一次玩**　完整解压游戏包，用电脑上的 Edge 或 Chrome 打开「南粤校园漫游.html」。点击进入，移动鼠标转向，WASD 行走，Esc 暂停，M 看地图，F 飞行，V 切视角，K 选角色。第 3 版内置 67 个校园与样板点位、3 个创作实验点、6 个校园人物和 20 个伙伴。游戏运行不依赖服务器或在线地图。
 
 **第一次参与开发**　[协作步骤](CONTRIBUTING.md) · [开发日志](docs/DEVLOG.md) · [设计思路](docs/DESIGN.md) · [写一个新玩法](docs/MODS.md) · [构建和复建](SOURCE.md)
 
@@ -27,11 +33,12 @@ npm run build
 
 ## 建模与素材下载
 
-伙伴模型已更新到第 2 版。Blender 工程、影片和其余基础素材仍使用首版归档，本次自度桥新增细节在网页游戏的 [桥景模块](zidu-bridge.mjs) 中。
+完整版提供第 3 版日夜校园、独立四人间原型、游戏和截图。伙伴模型沿用第 2 版，影片和基础素材可从首版归档下载。
 
 | 想做什么 | 下载 | 里面有什么 |
 | --- | --- | --- |
-| 改模型、灯光和相机 | [日景](https://github.com/iloveqjh/nanyue-campus-playground/releases/download/v0.7.1-club.1/campus-day.blend) · [夜景](https://github.com/iloveqjh/nanyue-campus-playground/releases/download/v0.7.1-club.1/campus-night.blend) | Blender 5.3.1 工程，各 89 个机位。两份可独立打开 |
+| 改新版校园与宿舍 | [第 3 版完整包](https://github.com/iloveqjh/nanyue-campus-playground/releases/download/v0.7.1-club.3/campus-full.zip) | 日夜工程各 99 个机位，四人间 BLEND 和 GLB，25 张游戏截图和 23 张渲染图 |
+| 取首版校园底模 | [日景](https://github.com/iloveqjh/nanyue-campus-playground/releases/download/v0.7.1-club.1/campus-day.blend) · [夜景](https://github.com/iloveqjh/nanyue-campus-playground/releases/download/v0.7.1-club.1/campus-night.blend) | Blender 5.3.1 工程，各 89 个机位。两份可独立打开 |
 | 看建模成果 | [日夜图册](https://github.com/iloveqjh/nanyue-campus-playground/releases/download/v0.7.1-club.1/gallery.html) · [画面对照](https://github.com/iloveqjh/nanyue-campus-playground/releases/download/v0.7.1-club.1/comparison.html) | 下载后浏览器打开，分别有 89 对机位和 19 组开发对照 |
 | 从旧版本重新生成 | [0.4 输入与 0.5 构建包](https://github.com/iloveqjh/nanyue-campus-playground/releases/download/v0.7.1-club.1/model-history.zip) · [0.5 日夜底模](https://github.com/iloveqjh/nanyue-campus-playground/releases/download/v0.7.1-club.1/campus-base.zip) | 历史工程、建模脚本、校验程序和中间文件 |
 | 导入其他引擎 | [早期校园 GLB](https://github.com/iloveqjh/nanyue-campus-playground/releases/download/v0.7.1-club.1/campus-early.glb) | 早期范围的通用模型，不含后续新增地形与动态玩法 |

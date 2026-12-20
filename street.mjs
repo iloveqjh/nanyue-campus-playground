@@ -5,7 +5,7 @@ import {Shape,Paint} from './models.mjs'
 import {distances} from './packet.mjs'
 import {modify} from './carve.mjs'
 const V=T.Vector3
-function clearBox(campus,transform,offset,half){
+export function clearBox(campus,transform,offset,half){
  const center=new V(...offset).applyMatrix4(transform),planes=[],radius=Math.hypot(...half)+.012
  for(const [axis,extent] of half.entries()){
   for(const s of [-1,1]){
@@ -156,7 +156,11 @@ function reveal(campus,materials,P,name,mat,u,width,d,shop=false){
   }
  }
  const s=new Shape(P),h=shop?2.638:2.914
- s.add(new T.PlaneGeometry(width,h),shop?'dfebed':'b9cbd3',0,.823+h*.5,d)
+ if(shop)s.add(new T.PlaneGeometry(width,h),'dfebed',0,.823+h*.5,d)
+ else for(const k of [-1,1]){
+  const w=(width-4.42)/2
+  s.add(new T.PlaneGeometry(w,h),'b9cbd3',k*(width-w)*.5,.823+h*.5,d)
+ }
  tile(campus,name+' · 门窗',s,frame,s.i.length,materials.displayGlass)
 }
 export function dressArcade(campus,materials){

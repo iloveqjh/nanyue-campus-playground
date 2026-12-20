@@ -87,8 +87,9 @@ export class Trials {
  hit(...args){return this.wisps.hit(...args,this)}
  start(kind){
   const g=this.g
-  const saved=this.returnTo||{tour:g.tourMode,id:g.location,light:g.targetTime,speed:g.rate,mode:g.mode,tool:g.slot,gear:g.gear.active?g.gear.index:-1,magic:g.arcana.active,spell:g.arcana.id,marker:g.marker,position:g.sim.pos.clone(),yaw:g.yaw,pitch:g.pitch,lastWalk:g.lastWalk,arm:g.arm,face:g.face,energy:g.arcana.energy}
+  const saved=this.returnTo||{tour:g.tourMode,indoor:g.sim.indoor,id:g.location,light:g.targetTime,speed:g.rate,mode:g.mode,tool:g.slot,gear:g.gear.active?g.gear.index:-1,magic:g.arcana.active,spell:g.arcana.id,marker:g.marker,position:g.sim.pos.clone(),yaw:g.yaw,pitch:g.pitch,lastWalk:g.lastWalk,arm:g.arm,face:g.face,energy:g.arcana.energy}
   this.leave(false)
+  if(g.sim.indoor)g.residence.reset()
   if(g.tourMode)g.tour.suspend(false)
   this.returnTo=saved
   g.arcana.clear();g.setTool(0);g.panel(null)
@@ -158,7 +159,7 @@ export class Trials {
   if(back){
    if(r.tour)g.tour.suspend(true)
    g.marker=r.marker;g.go(r.id,true)
-   if(r.mode===2||!g.blocked(r.position)){
+   if(!r.indoor&&(r.mode===2||!g.blocked(r.position))){
     g.sim.teleport(r.position,r.mode===2,false)
     g.mode=r.mode;g.lastWalk=r.lastWalk
     g.yaw=r.yaw;g.face=g.student.yaw=r.face;g.pitch=r.pitch;g.arm=r.arm

@@ -4,7 +4,7 @@ import {clamp} from './packet.mjs'
 const by=id=>document.getElementById(id),tau=Math.PI*2
 const labels={S:'南教学楼',N:'北教学楼',LAB:'实验楼',LIB:'图书馆',ACT:'学生活动中心',ADM:'行政服务中心',AX:'A 区食堂',BX:'B 区食堂'}
 const tourNotes={'A1 便利店':'沿街店招和宿舍外廊','学生活动中心':'架空球场与玻璃翼','自度桥':'桥名匾额和红色斜撑','行政服务中心':'入口门楣与檐灯','图书馆前':'从湖畔步道看图书实训楼','教学湖':'沿湖看立德树人标识'}
-const zones=['全部','湖畔','生活街','运动区','室内','周边']
+const zones=['全部','湖畔','宿舍','生活街','运动区','室内','周边']
 const dist=(x,y,p)=>Math.hypot(x-p.x,y-p.z)
 export class CampusMap{
  constructor(game,images){
@@ -53,15 +53,16 @@ export class CampusMap{
   by('filters').querySelectorAll('button').forEach(b=>b.classList.toggle('active',this.zone===b.textContent))
   this.visible=this.game.stops.filter(item=>(!this.game.tourMode||!gameStop(item))&&(this.zone==='全部'||item.zone===this.zone))
   if(this.zone==='运动区'||this.zone==='全部'){
-   const first=this.game.tourMode?['校园鸟瞰','湖心广场','主入口','图书馆前','自度桥','A1 便利店','A5 穿廊','食堂扶梯','粉紫篮球场','田径场','B 区食堂']:['湖心广场','物理练习区','物理实验台','积木塔与骨牌','A5 穿廊','粉紫篮球场','校园鸟瞰']
+   const first=this.game.tourMode?['校园鸟瞰','湖心广场','主入口','图书馆前','A5 公寓入口','四人间样板','南教学楼教室','自度桥','A1 便利店','A5 穿廊','食堂扶梯','粉紫篮球场','田径场','B 区食堂']:['湖心广场','A5 公寓入口','四人间样板','南教学楼教室','物理练习区','物理实验台','积木塔与骨牌','A5 穿廊','粉紫篮球场','校园鸟瞰']
    const rank=s=>{const i=first.indexOf(s.name);return i<0?first.length:i}
    this.visible.sort((a,b)=>rank(a)-rank(b))
   }
+  if(this.zone==='宿舍')this.visible.sort((a,b)=>(a.room??3)-(b.room??3))
   root.replaceChildren()
   for(const item of this.visible){
    const b=document.createElement('button');b.dataset.id=item.id
    if(item.id===this.game.location)b.className='here'
-   b.innerHTML='<img alt="" src="'+this.images[item.preview]+'"><div><b>'+item.name+'</b><small>'+item.zone+' · '+(item.name==='教学湖'?'游泳':item.mode===2?'飞行':item.zone==='室内'?'示意空间':item.mode===1?'第一人称':'步行')+'</small></div>'+icon('next')
+   b.innerHTML='<img alt="" src="'+this.images[item.preview]+'"><div><b>'+item.name+'</b><small>'+item.zone+' · '+(item.room!=null?'A5 四楼 · 示意':item.zone==='宿舍'?'E 开门 · 电梯选层':item.name==='教学湖'?'游泳':item.mode===2?'飞行':item.zone==='室内'?'示意空间':item.mode===1?'第一人称':'步行')+'</small></div>'+icon('next')
    const tourNote=tourNotes[item.name]
    if(tourNote&&this.game.tourMode){const caption=b.querySelector('small');caption.textContent+= ' · '+tourNote;b.title=tourNote}
    b.onclick=()=>this.game.go(item.id)
@@ -70,7 +71,7 @@ export class CampusMap{
   root.scrollTop=0
  }
  focus(s){
-  const rects={'全部':[0,-66,877,969],'湖畔':[0,52,380,560],'生活街':[32,-57,612,375],'运动区':[189,-235,255,274],'室内':[74,-33,524,468],'周边':[-190,127,1710,1756]}
+  const rects={'宿舍':[0,-228,720,826],'全部':[0,-66,877,969],'湖畔':[0,52,380,560],'生活街':[32,-57,612,375],'运动区':[189,-235,255,274],'室内':[74,-33,524,468],'周边':[-190,127,1710,1756]}
   const [x,z,w,h]=rects[s]
   this.where=[x,z];this.k=Math.min(this.canvas.clientWidth/w,this.canvas.clientHeight/h)
  }
@@ -98,6 +99,7 @@ export class CampusMap{
   const ox=w/2-x*k,oy=h/2-z*k
   const X=a=>ox+a*k,Y=a=>oy-a*k
   c.setTransform(dp,0,0,dp,0,0)
+  if(mini&&game.residence?.level)return this.floorPlan(c,w,h)
   c.fillStyle='#cddfc8';c.fillRect(0,0,w,h)
   const line=(pts,width,color,closed=false,fill=null)=>{
    if(!pts.length)return
@@ -179,10 +181,43 @@ export class CampusMap{
    c.beginPath();c.moveTo(0,-9);c.lineTo(-5,6);c.lineTo(0,3);c.lineTo(5,6);c.closePath();c.fillStyle='#164d45';c.fill();c.strokeStyle='white';c.lineWidth=1.2;c.stroke();c.restore()
   }
  }
+ floorPlan(c,w,h){
+  const {residence:r,yaw,sim}=this.game
+  const q=sim.pos.clone().applyMatrix4(r.b.inv)
+  const s=w/24,mid=clamp(q.z,2,Math.ceil(r.b.count/2)*3.84-h/(2*s)+.7)
+  const X=x=>w/2+x*s,Y=z=>h/2+(z-mid)*s
+  const rect=(x,z,a,b,color)=>{
+   c.fillStyle=color;c.fillRect(X(x),Y(z),a*s,b*s)
+  }
+  const text=(x,z,str,color)=>{
+   c.fillStyle=color;c.textAlign='center';c.textBaseline='middle'
+   c.font='600 '+Math.min(12,1.76*s)+'px "Microsoft YaHei",sans-serif';c.fillText(str,X(x),Y(z))
+  }
+  c.fillStyle='#264449';c.fillRect(0,0,w,h)
+  rect(-1.42,-4.8,2.84,4.8+3.84*Math.ceil(r.b.count/2),'#bcd3c9')
+  rect(-2.7,-7.85,5.4,3,'#59817d');text(0,-6.3,'电梯','#fff')
+  rect(-7.1,-4.8,5.62,4.7,'#f9d8ae');text(-4.3,-2.45,'厨房','#624d2e')
+  for(const a of r.rooms){
+   const here=Math.abs(a.z-q.z)<1.92&&a.side*q.x>1.32
+   rect(a.side>0?1.5:-10.38,a.z-1.83,8.88,3.67,here?'#f5c68f':a.beds===4?'#f6f3e8':'#cbe4ef')
+   text(5.33*a.side,a.z,a.number,'#204543')
+   rect(a.side>0?1.32:-1.63,a.z-.54,.31,1.08,'#bcd3c9')
+  }
+  c.save();c.translate(X(q.x),Y(q.z));c.rotate(r.b.yaw-yaw)
+  c.beginPath();c.moveTo(0,-9);c.lineTo(6,6);c.lineTo(0,4);c.lineTo(-6,6);c.closePath()
+  c.fillStyle='#e85c28';c.fill();c.strokeStyle='#fff';c.lineWidth=1.6;c.stroke();c.restore()
+ }
  tick(t,force=false){
   if(!force&&t-this.lastMini<.132)return
   this.lastMini=t;this.paint(true)
   const current=this.game.sim.pos,stop=this.game.currentStop
+  const r=this.game.residence
+  if(r?.level){
+   const q=current.clone().applyMatrix4(r.b.inv)
+   const a=r.rooms.find(a=>Math.abs(a.z-q.z)<1.92&&a.side*q.x>1.32)
+   by('place').textContent=r.b.id+' · '+(a?a.number+' 室':q.z< -4.8?'电梯':q.x< -1.42?'厨房':r.floor+' 楼')
+   return
+  }
   let name=stop.name
   if(Math.hypot(current.x-stop.p[0],current.z-stop.p[2])>18){
    let min=100000

@@ -298,15 +298,54 @@ export class Studio{
   this.palette()
   u.tick.value=t;r.info.reset()
   if(this.island)this.islandPass()
-  else this.campusPass(t,edits,active)
+  else if(this.indoor){
+   this.turf.mesh.visible=this.visitors.mesh.visible=false
+   u.reflectOn.value=0
+  }else this.campusPass(t,edits,active)
   const flakes=this.snow.points
   flakes.visible=!this.island&&this.snowfall
   if(flakes.visible)this.snow.update(camera,t,r.domElement.height,u.dark.value)
-  r.setRenderTarget(this.frame);r.render(this.scene,camera)
+  r.setRenderTarget(this.frame)
+  if(this.indoor&&!this.island)this.drawLevel()
+  else r.render(this.scene,camera)
   flakes.visible=false
   r.setRenderTarget(null);r.render(this.postScene,this.flat)
   this.frameCount++
   return r.info.render
+ }
+ // Upper floors are modular studies. Render the intact campus through the
+ // balcony from this building's facade, then depth-test the room on its own.
+ drawLevel(){
+  const {r,scene,camera,campus,windowHall:b,u}=this
+  if(b){
+   const exterior=this.exteriorCamera??=new T.PerspectiveCamera()
+   exterior.copy(camera,false)
+   const local=camera.position.clone().applyMatrix4(b.inv)
+   const side=local.x>0?1:-1
+   // Keep the virtual camera outside the uncut shell, with parallax toward the balcony.
+   const distance=3.1+Math.abs(local.x)*.24
+   if(b.courtyard){
+    const along=clamp(10.657+(local.z-1.92)*side,4,22)
+    exterior.position.set(along,local.y,-distance).applyMatrix4(b.courtyard.mat)
+    exterior.rotateOnWorldAxis(new V(0,1,0),b.courtyard.angle-b.yaw+side*Math.PI/2)
+   }else{
+    exterior.position.copy(b.point(clamp((local.z-7)*-.48*side,-6,6),local.y,distance))
+    exterior.rotateOnWorldAxis(new V(0,1,0),-side*Math.PI/2)
+   }
+   exterior.updateMatrixWorld()
+   const hide=scene.children.filter(o=>o.visible&&o!==this.sky&&o!==campus.group)
+   for(const o of hide)o.visible=false
+   u.eye.value=exterior.position
+   campus.arrange(exterior,this.detail,false,true)
+   r.render(scene,exterior)
+   u.eye.value=camera.position
+   for(const o of hide)o.visible=true
+   r.autoClear=false;r.clearDepth()
+  }
+  campus.group.visible=this.sky.visible=false
+  r.render(scene,camera)
+  r.autoClear=true
+  campus.group.visible=this.sky.visible=true
  }
  campusPass(t,edits,active){
   const {camera,u,campus}=this,p=camera.position

@@ -95,7 +95,7 @@ details p{font-size:12px!important;user-select:text}
 #mapTip{background:var(--dark);color:white;padding:5px 10px;border-radius:9px;position:absolute;font-size:14px;pointer-events:none}
 #destination{display:flex;flex-direction:column;min-height:0;border-left:1px solid var(--line)}
 #destination header{padding-bottom:13px}
-#filters{display:grid;grid-template-columns:1fr 1fr 1.34fr 1.34fr 1fr 1fr;gap:4px;margin:0 16px 14px}
+#filters{display:grid;grid-template-columns:1fr 1fr 1fr 1.4fr 1.4fr 1fr 1fr;gap:4px;margin:0 16px 14px}
 #filters button{padding:7px 0;min-width:0;white-space:nowrap;border-radius:8px;font-size:13px;background:#e9efeb}
 #destList{overflow-y:auto;scrollbar-width:thin;padding:0 10px 16px}
 #destList button{padding:9px 11px;width:100%;display:flex;gap:12px;align-items:center;text-align:left;justify-content:flex-start}
