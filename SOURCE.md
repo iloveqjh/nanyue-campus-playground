@@ -1,6 +1,6 @@
 # 0.7 开发和复建
 
-[社团版第 3 版的宿舍、教室与自度桥复建说明](docs/DORM05.md) 包含最新模型下载和测试命令。本页原始校园工程的机位数量和脚本对应首版底模。
+[社团版第 4 版](docs/MAP06.md) 包含最新地图、三份 Blender 工程和测试命令。宿舍模板可参考[第 3 版](docs/DORM05.md)，桥西端已改为室外步道。本页原始校园工程的机位数量和脚本对应首版底模。
 
 ## 运行环境
 
@@ -21,6 +21,7 @@ node tools/compare.cjs
 
 | 分工 | 文件与职责 |
 | --- | --- |
+| 校园导览 | campus-plan.mjs 绘制底图，map-sheet.mjs 管理搜索、选点与缩放，film-views.json 存储影片机位。用 tools/campus-map.mjs 生成离线导览和高清图。 |
 | 游戏流程 | game.mjs 负责固定步长调度。pilot.mjs 负责鼠标锁定与退回。tour-mode.mjs、map.mjs 和 locations.mjs 负责实景切换、地标、地图与落点。 |
 | 建模 | packet.mjs 解包校园。street.mjs、interiors.mjs、basket.mjs、botany.mjs 负责沿街、宿舍、教学空间、篮架和植被。landscape.mjs、waterfront.mjs、water.mjs 负责远山、水岸和水面。 |
 | 画面 | render.mjs、surface.mjs、light-field.mjs、natural.mjs 管理精度、室内外明暗、太阳、反射和材质。反射通道不采样正在写入的目标纹理。 |

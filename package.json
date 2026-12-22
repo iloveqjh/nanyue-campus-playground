@@ -4,6 +4,8 @@
   "description": "Offline interactive Guangdong Jiangmen Nanyue campus study",
   "scripts": {
     "build": "node build.cjs",
+    "build:map": "node tools/campus-map.mjs",
+    "test:map": "node map-qa.cjs",
     "test": "node check.mjs && node meshWalk.mjs",
     "scene": "python pack.py",
     "qa": "node build.cjs --qa",

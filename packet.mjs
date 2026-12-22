@@ -3,6 +3,7 @@ import {basketballRig} from './basket.mjs'
 import {crown} from './botany.mjs'
 import {addClassrooms} from './classroom05.mjs'
 import {openHalls} from './residence-shell.mjs'
+import {dressEntry} from './entry-sign.mjs'
 import {dressBridge} from './zidu-bridge.mjs'
 import {dressRooms} from './interiors.mjs'
 import {dressArcade,cityBicycle} from './street.mjs'
@@ -17,14 +18,14 @@ export async function unpack(encoded) {
  const stream=new Blob([binary]).stream().pipeThrough(new DecompressionStream('gzip'))
  return new Response(stream).arrayBuffer()
 }
-function decode(buffer,offset,size,coords){
+export function decode(buffer,offset,size,coords,units=2048){
  const bytes=new Uint8Array(buffer,offset,size*4), count=coords?size/3:size
  const values=coords?new Float32Array(size):new Uint32Array(size)
  let n=0
  for(let i=0;i<size;i++){
   const b=bytes[i]|bytes[i+size]<<8|bytes[i+2*size]<<16|bytes[i+3*size]<<24
   n+=(b>>>1)^-(b&1)
-  if(coords)values[(i%count)*3+Math.floor(i/count)]=n/2048
+  if(coords)values[(i%count)*3+Math.floor(i/count)]=n/units
   else values[i]=n
  }
  return values
@@ -152,16 +153,17 @@ export function loadCampus(buffer,materials={}){
   for(const cell of cells){
    const r=cell.box.distanceToPoint(eye)
    const n=farShadow?cell.dist[1]:r<43*s?cell.dist[3]:r<115*s?cell.dist[2]:r<335*s||eye.y>195&&r<2600&&cell.type===1?cell.dist[1]:cell.dist[0]
-   cell.mesh.visible=!!n
+   cell.mesh.visible=!!n&&(!cell.snowOnly||materials.main?.uniforms?.snowCover?.value>.01)
    cell.geo.setDrawRange(0,n)
   }
   for(const b of batches)b.draw(eye,s,farShadow,viewCull?frustum:null)
  }
  const campus={group,metadata,water,solids,batches,cells,arrange}
+ dressBridge(campus,materials)
  dressArcade(campus,materials)
  dressRooms(campus,materials)
- dressBridge(campus,materials)
  openHalls(campus,materials)
  addClassrooms(campus,materials)
+ dressEntry(campus,materials)
  return campus
 }

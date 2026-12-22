@@ -1,14 +1,16 @@
 import {Vector3} from 'three'
+import {views,enterView} from './film-views.mjs'
 const $=id=>document.getElementById(id)
 const V=Vector3
 // Local model coordinates, in metres. Pins indicate a campus zone, never an
 // address, a measured position, an entrance or a navigable route.
 const places=[
  ['图书馆',65,17,-122],['南教学楼',-66,21,-38],['北教学楼',-41,23,-173],
- ['一号门',18,11,254],['学生活动中心',112,19,128],['行政服务中心',-59,15,107],
+ ['一号门',18,14.4,254],['学生活动中心',112,19,128],['行政服务中心',-59,15,107],
  ['A 区宿舍',237,25,-48],['A1 便利店',158,7.9,-43],['A 区食堂',176,10,-101],
  ['篮球场',209,5.8,-230],['田径场',122,7,-261],['B 区宿舍',-204,25,-54],
- ['B 区食堂',-167,16,-137],['恩平站',-144,24,741],['教学湖',27,2,-74]
+ ['B 区食堂',-167,16,-137],['恩平站',-144,24,741],['教学湖',27,2,-74],
+ ['自度桥',-15.67,5.6,105.6],['网球场',254,6,-275],['C 区宿舍',-212,25,-416],['实验楼',-7,19,-150]
 ]
 export const gameStop=s=>s.name.startsWith('物理')||s.name==='积木塔与骨牌'
 export class CampusTour{
@@ -21,14 +23,22 @@ export class CampusTour{
    el.textContent=name;el.hidden=true;this.layer.append(el)
    return {p:new V(x,y,z),clip:new V(),ray:new V(),check:-1,el}
   })
-  $('visit').onclick=e=>g.pilot.enter(e,()=>this.begin())
+  // A local map link can nominate a public stop. The visit button still supplies the user gesture for mouse capture.
+  const id=Number(location.hash.match(/^#point=(\d+)$/)?.[1])
+  const target=views.find(s=>s.id===id)||g.stops.find(s=>s.id===id&&!gameStop(s))
+  if(target)$('visit').firstChild.textContent='进入'+target.name+' '
+  $('visit').onclick=e=>g.pilot.enter(e,()=>{
+   this.begin()
+   if(target?.film)enterView(g,target)
+   else if(target)g.go(id)
+  })
   $('swapMode').onclick=e=>g.pilot.enter(e,()=>g.tourMode?this.end():this.begin(true))
   $('pinsOn').onclick=()=>this.toggle()
   $('cloudCover').onchange=e=>this.weather(e.target.value)
  }
  weather(value){
   const {world}=this.g,wet=value==='wet'
-  world.u.overcast.value=this.g.snowOn?.67:wet?.816:Number(value)
+  world.u.overcast.value=this.g.snowOn ? (world.clearSnow ? .04 : .67) : wet ? .816 : Number(value)
   world.u.wetGround.value=wet&&!this.g.snowOn?1:0
   world.invalidate()
   world.probeLight=-2;world.probeFace=-1;this.g.needsRender=true

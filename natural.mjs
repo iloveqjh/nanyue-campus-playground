@@ -48,7 +48,17 @@ export async function readSurfaces(encoded){
  return {surfaces,skies,yaw:new T.Vector4(...skyYaw),weave:detail(20),brushed:detail(22)}
 }
 
+// The cached packet predates the film's stadium study. Use the linear-light
+// midpoint of each paint ramp, keeping the painted lines and trim independent.
+export const sportPaint=new Map([
+ ['蓝色跑道','00549d'],['缓冲区','035ea8'],['草坪 0','38641c'],['草坪 1','4e7e20'],
+ ['紫场','3e2073'],['粉色缓冲','c46583'],['蓝场','192e5a'],['蓝色缓冲','1b7799'],
+ ['网球场','28425a'],['网球区','2d829a'],['蓝色练习墙','073057'],['球网','0d101b'],
+ ['柱脚软包','5d1982'],['柠黄色座椅','ffbd0a'],['橘色支座','dc5119']
+].map(([name,hex])=>['05 · '+name,hex]))
+
 export function surfaceType(name,type,metal,rough){
+ if(/^05 · 草坪 [01]$/.test(name))return 23
  if(/树干|嫩枝|新枝|棕榈干/.test(name))return 17
  if(/广场砖橙|透水砖|烧结砖/.test(name))return 18
  if(/树池土|河滩|溪岸碎土|施工土|道砟|泥地|^南溪 · (756f62|8c897c|a29f92|b1aa99|656758|928d78)/.test(name))return 19

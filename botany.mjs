@@ -1,4 +1,5 @@
 import * as T from 'three'
+import {detailPalms} from './palm-crown.mjs'
 
 // Retain the authored trunks and crowns. Add a few irregular sprays at the
 // distance where individual leaves disappear but a polygon silhouette is obvious.
@@ -163,9 +164,9 @@ export function leafSpray(){
 
 // Replace the faceted, solid crowns in the close LOD with clumps sampled on
 // their authored surface. Trunks, branches, transforms and physics stay put.
-function leafy(g,materials,hedge){
+function leafy(g,materials,hedge,variant){
  const src=g.attributes.position.array,keys=g.attributes.matId.array,tri=g.index.array
- const pos=[],ix=[],mat=[],norm=[],uv=[],random=generator(24675+keys[tri.at(-1)])
+ const pos=[],ix=[],mat=[],norm=[],uv=[],random=generator(24675+keys[tri.at(-1)]+73*variant)
  const V=T.Vector3,a=new V(),b=new V(),c=new V(),p=new V(),q=new V(),n=new V(),side=new V(),up=new V()
  const target=hedge?.24:1.67,size=hedge?.28:.325
  let acc=.5
@@ -215,10 +216,53 @@ function leafy(g,materials,hedge){
  return m
 }
 export function detailTrees(campus){
+ detailPalms(campus,generator)
+ hillsideGroves(campus)
+ let variant=0
  for(const b of campus.batches){
   if(b.name==='花丛')b.meshes[0].geometry=blossom(b.forms[0],campus.metadata.materials)
   if(!['庭树','细叶','花篱','山树'].includes(b.name))continue
-  b.meshes[0].geometry=leafy(b.forms[0],campus.metadata.materials,b.name==='花篱')
+  b.meshes[0].geometry=leafy(b.forms[0],campus.metadata.materials,b.name==='花篱',++variant)
+ }
+}
+
+// Only plant above grade on existing mountain soil. The film uses a dense
+// forest here; use the far crowns and a sparser understory for free roam.
+function hillsideGroves(campus){
+ const soil=campus.metadata.materials.findIndex(m=>m[0]==='NY_92ab79')
+ const forms=campus.batches.filter(b=>b.name==='林冠').map(b=>b.meshes.at(-1))
+ if(soil<0||!forms.length)return
+ const rng=generator(314213),a=new T.Vector3(),b=a.clone(),c=a.clone(),p=a.clone(),scale=a.clone()
+ const poses=forms.map(()=>[])
+ let carry=.38
+ for(const {geo:g,box} of campus.cells){
+  if(box.max.y<4.3)continue
+  const ix=g.index.array,h=g.attributes.position,ids=g.attributes.matId.array
+  if(!ids.includes(soil))continue
+  for(let k=0;k<ix.length;k+=3){
+   if(ids[ix[k]]!==soil)continue
+   a.fromBufferAttribute(h,ix[k]);b.fromBufferAttribute(h,ix[k+1]).sub(a);c.fromBufferAttribute(h,ix[k+2]).sub(a)
+   const area=.5*Math.abs(b.x*c.z-b.z*c.x)
+   const growth=.58+.19*Math.cos(a.z*.11+a.x*.059)+.13*Math.sin(a.z*.08)
+   carry+=area*growth/58
+   for(;carry>=1;carry--){
+    const f=Math.sqrt(rng()),t=rng()
+    p.copy(a).addScaledVector(b,f*t).addScaledVector(c,f*(1-t))
+    if(p.y<4.3)continue
+    const width=1.16+1.62*rng()
+    p.y-=.29
+    scale.set(width,1.34+1.98*rng()*rng(),width*(.78+.41*rng()))
+    poses[Math.floor(rng()*forms.length)].push(new T.Matrix4().makeRotationY(rng()*6.283).scale(scale).setPosition(p))
+   }
+  }
+ }
+ campus.groveCount=0
+ for(const [i,list] of poses.entries()){
+  if(!list.length)continue
+  const o=new T.InstancedMesh(forms[i].geometry,forms[i].material,list.length)
+  for(const [j,m] of list.entries())o.setMatrixAt(j,m)
+  o.computeBoundingSphere();o.matrixAutoUpdate=false;o.name='近山次生林'
+  campus.solids.add(o);campus.groveCount+=list.length
  }
 }
 
@@ -267,7 +311,7 @@ class Meadow{
   for(let i=0;i<twig.count;i++){
    const a=twig.getX(i),b=twig.getY(i),c=twig.getZ(i)
    const mod=.33*Math.sin(a*9+c*12)+.83
-   twig.setXYZ(i,a*.49,b*3.56*mod-.002,c*.49)
+   twig.setXYZ(i,a*.49,b*2.46*mod-.005,c*.49)
   }
   const m=this.mesh=new T.InstancedMesh(geo,s.shader,1750)
   m.name='湖畔与林下草甸';m.frustumCulled=false;m.count=0
@@ -317,6 +361,7 @@ function blossom(g,palette){
    if(r&&c)index.push(a-stride-1,a-stride,a,a-stride-1,a,a-1)
   }
  }
+ let stalk
  for(let i=0;i<k.length;){
   const key=k[i]
   if(palette[key][0].includes('花穗')){
@@ -324,6 +369,12 @@ function blossom(g,palette){
    for(let j=0;j<12;j++){
     x+=p[(i+j)*3]/12;y+=p[(i+j)*3+1]/12;z+=p[(i+j)*3+2]/12
    }
+   if(stalk)patch(4,3,(u,v)=>{
+    const theta=2*Math.PI*u,r=.0055+.008*v**4,joint=Math.min(stalk.y,y-.086)
+    vertex(stalk.x+(x-stalk.x)*v+r*Math.cos(theta),
+      joint+(y-.038-joint)*v-.009*Math.sin(Math.PI*v),
+      stalk.z+(z-stalk.z)*v+r*Math.sin(theta),stalk.id,0,-1.9)
+   })
    const theta=random()*6.283
    for(let j=0;j<6;j++){
     const a=theta+j*2.39996,dx=Math.cos(a),dz=Math.sin(a)
@@ -340,7 +391,12 @@ function blossom(g,palette){
    i+=12
   }else if(i+8<k.length&&palette[k[i+8]][0].includes('花穗')&&k[i+7]===key){
    const l=mat.length
-   for(let j=0;j<8;j++)vertex(p[(i+j)*3],p[(i+j)*3+1],p[(i+j)*3+2],key)
+   stalk={x:0,y:0,z:0,id:key}
+   for(let j=0;j<8;j++){
+    const a=(i+j)*3
+    vertex(p[a],p[a+1],p[a+2],key,0,-1.9)
+    if(j>=4){stalk.x+=p[a]/4;stalk.y+=p[a+1]/4;stalk.z+=p[a+2]/4}
+   }
    for(let j=0;j<4;j++){
     const a=l+j,b=l+(j+1)%4
     index.push(a,b,b+4,a,b+4,a+4)

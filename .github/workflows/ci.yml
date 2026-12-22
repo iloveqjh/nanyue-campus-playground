@@ -21,6 +21,7 @@ jobs:
           cache-dependency-path: package-lock.json
       - run: npm ci --no-audit --no-fund
       - run: npm run ci
+      - run: npm run build:map -- --html-only
       - run: node tools/compare.cjs
       - run: npm run models
       - uses: actions/upload-artifact@v4

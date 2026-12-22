@@ -186,10 +186,12 @@
   <div id="mapCredit">离线示意图 · 位置仅供参考　© OpenStreetMap contributors</div>
   <button id="pinJump" hidden><i data-i="fly"></i>飞到这里</button>
   <div id="mapTip" hidden></div>
+  <div id="pinChoices" role="group" aria-label="选择附近地点" hidden></div>
  </div>
  <aside id="destination">
-  <header><h1>前往校园各处</h1><button class="close" aria-label="关闭地图"><i data-i="x"></i></button></header>
-  <div id="filters"></div><div id="destList"></div>
+  <header><h1>校园地图</h1><button id="mapFilms" aria-pressed="false">影片场景</button><button class="close" aria-label="关闭地图"><i data-i="x"></i></button></header>
+  <label class="atlasSearch"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.25" cy="10.25" r="6.75"/><path d="m15 15 5 5"/></svg><input id="mapSearch" type="search" placeholder="搜索地点或楼号，如 A5、网球场" aria-label="搜索校园地点" autocomplete="off"></label>
+  <div id="filters"></div><div id="filmFilters" hidden></div><p id="mapEmpty" hidden role="status">没有匹配的地点，试试楼号或简称。</p><div id="destList"></div>
  </aside>
 </section>
 <section id="options" class="page" hidden>

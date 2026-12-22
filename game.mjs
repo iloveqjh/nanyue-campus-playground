@@ -189,6 +189,7 @@ class Game{
   const u=this.world.u
   this.snowOn=!this.snowOn
   u.snowCover.value=this.snowOn?1:0
+  this.world.campus.gateSnow.visible=this.snowOn
   this.tour.weather(by('cloudCover').value)
   const b=by('snowToggle')
   b.setAttribute('aria-pressed',String(this.snowOn))
@@ -268,6 +269,11 @@ class Game{
  go(id,quiet=false){
   const stop=id===-1?this.marker:this.stops[id]
   if(!stop)return
+  this.sceneLens=stop.film?stop.fov:null
+  this.world.lakeSun=stop.film==='向晚'&&stop.frame===1380
+  const clear=this.world.clearSnow
+  this.world.clearSnow=stop.sun?stop:null
+  if(clear!==this.world.clearSnow&&this.snowOn)this.tour.weather(by('cloudCover').value)
   this.arcana.clear()
   this.gear?.reset()
   this.walkers?.arrive(new V(...stop.p))
@@ -303,6 +309,7 @@ class Game{
  }
  setMode(mode){
   if(mode===this.mode||this.sim.indoor&&mode===2)return
+  this.sceneLens=null
   const transition=!this.sim.fly&&mode!==2
   if(mode===2){
    this.lastWalk=this.mode
@@ -482,6 +489,7 @@ class Game{
     if(this.modal==='results'&&k==='KeyK'&&!e.repeat){e.preventDefault();this.trials.seePrize();return}
     if(this.modal==='lobby'&&k==='KeyJ'&&!e.repeat){e.preventDefault();this.panel('adventures');return}
     if(this.modal==='lobby'&&k==='KeyK'&&!e.repeat){e.preventDefault();this.panel('wardrobe');return}
+    if(this.modal==='lobby'&&k==='Enter'&&location.hash.startsWith('#point=')&&!e.target.closest('button')){e.preventDefault();by('visit').click();return}
     if((this.modal==='lobby'||this.modal==='pause')&&k==='Enter'&&!e.target.closest('button')){e.preventDefault();this.pilot.enter();return}
     if(this.modal==='pause'&&k==='KeyL'){e.preventDefault();this.pilot.enter();return}
     if(this.modal==='pause'&&k==='KeyJ'){e.preventDefault();this.panel('adventures');return}
@@ -567,7 +575,8 @@ class Game{
    else if(this.mode===0)this.arm=clamp(this.arm+.39*scale,1.71,9.21)
    else{
     const magnitude=this.sim.fly?4:3
-    this.fov=clamp((this.fov||64)+magnitude*scale,34,94)
+    if(this.sceneLens)this.sceneLens=clamp(this.sceneLens+magnitude*scale,24,94)
+    else this.fov=clamp((this.fov||64)+magnitude*scale,34,94)
    }
   }
   canvas.onmousedown=e=>{
@@ -757,7 +766,7 @@ class Game{
   }
   c.position.copy(center);c.rotation.set(this.pitch-pivot*.246,this.yaw+pivot,0,'YXZ')
   const nearWall=clamp((3.65-this.actualArm)/1.7,0,1)
-  const fov=T.MathUtils.lerp(57.5+nearWall*8.2+Math.max(0,speed-3.6)*.71,this.fov||65,mix)-(this.gear?.focus||0)*15.3
+  const fov=T.MathUtils.lerp(57.5+nearWall*8.2+Math.max(0,speed-3.6)*.71,this.sceneLens||this.fov||65,mix)-(this.gear?.focus||0)*15.3
   c.fov=force?fov:T.MathUtils.damp(c.fov,fov,15,dt)
   c.updateProjectionMatrix();c.updateMatrixWorld()
   this.student.pose(s,dt,this.face,!s.fly&&this.actualArm>1.37&&this.modal!=='lobby'&&this.modal!=='wardrobe')

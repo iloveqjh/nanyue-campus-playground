@@ -2,9 +2,23 @@
 
 [![构建与检查](https://github.com/iloveqjh/nanyue-campus-playground/actions/workflows/ci.yml/badge.svg)](https://github.com/iloveqjh/nanyue-campus-playground/actions/workflows/ci.yml)
 
-从 A1 便利店出发，沿湖走到图书馆，按 **N** 看同一条路入夜。想试试物理和小游戏，可以在创造漫游里按 **J** 跑一局「湖畔折返」。这是广东江门南粤学院的非官方学生项目。
+## [社团版第 4 版 · 校园地图与影片场景](https://github.com/iloveqjh/nanyue-campus-playground/releases/tag/v0.7.1-club.4)
 
-[离线试玩 · 33 MB](https://github.com/iloveqjh/nanyue-campus-playground/releases/download/v0.7.1-club.3/campus-play.zip)　·　[完整版 · 含日夜 Blender 和宿舍原型](https://github.com/iloveqjh/nanyue-campus-playground/releases/download/v0.7.1-club.3/campus-full.zip)　·　[看作品短片](https://github.com/iloveqjh/nanyue-campus-playground/releases/download/v0.7.1-club.1/campus-film.mp4)　·　[操作手册](PLAY.md)　·　[首版建模与素材归档](https://github.com/iloveqjh/nanyue-campus-playground/releases/tag/v0.7.1-club.1)
+[下载离线试玩包](https://github.com/iloveqjh/nanyue-campus-playground/releases/download/v0.7.1-club.4/campus-play.zip)　·　[下载完整包，含三份 Blender 工程](https://github.com/iloveqjh/nanyue-campus-playground/releases/download/v0.7.1-club.4/campus-full.zip)　·　[高清地图 PNG](https://github.com/iloveqjh/nanyue-campus-playground/releases/download/v0.7.1-club.4/campus-map.png)　·　[校验文件](https://github.com/iloveqjh/nanyue-campus-playground/releases/download/v0.7.1-club.4/SHA256SUMS)
+
+选一个 ZIP 完整解压。用 Edge 或 Chrome 打开 **南粤学院-校园导览.html**，点一个地点，再选「进入 3D」。保持两个 HTML 在同一目录。也可直接打开 **南粤校园漫游.html**，进入「实景校园」后按 **M**。
+
+地图提供 67 个校园点位和 41 个影片机位。试试「影片场景 → 向晚 → 教学湖落日」，用鼠标转向、WASD 飞行、F 落地。搜 A5 可选公寓入口或三种样板间。自度桥的西端接行政楼前的室外步道，两侧都能走。
+
+[地图与复建](docs/MAP06.md) · [操作手册](PLAY.md) · [开发日志](docs/DEVLOG.md) · [参与开发](CONTRIBUTING.md) · [Blender 机位表](docs/club4/BLENDER.txt)
+
+[![离线校园导览，点击查看 3600 × 2700 高清图](docs/club4/guide.jpg)](docs/club4/campus-map.png)
+
+| 教学湖落日 | 蓝跑道初雪 |
+| --- | --- |
+| ![向晚 · 教学湖](docs/club4/sunset.jpg) | ![冬至 · 田径场](docs/club4/track.jpg) |
+
+## 历史版本
 
 **[社团版第 3 版 · 宿舍、教室与自度桥出口](https://github.com/iloveqjh/nanyue-campus-playground/releases/tag/v0.7.1-club.3)**　按 **M → 宿舍 → A5 公寓入口**，走到门前按 **E**，进入电梯按 **4**。在走廊可以参观四人间、双人间和单人间。地图里的「南教学楼教室」有四间教室。自度桥靠楼一端可以直行穿过架空廊，也可以从两侧下桥。
 
@@ -18,7 +32,9 @@
 
 ![自度桥夜景，左为预览 03，右为本版](docs/club2/bridge.jpg)
 
-**第一次玩**　完整解压游戏包，用电脑上的 Edge 或 Chrome 打开「南粤校园漫游.html」。点击进入，移动鼠标转向，WASD 行走，Esc 暂停，M 看地图，F 飞行，V 切视角，K 选角色。第 3 版内置 67 个校园与样板点位、3 个创作实验点、6 个校园人物和 20 个伙伴。游戏运行不依赖服务器或在线地图。
+## 快速开始
+
+**第一次玩**　完整解压游戏包，用电脑上的 Edge 或 Chrome 打开「南粤校园漫游.html」。点击进入，移动鼠标转向，WASD 行走，Esc 暂停，M 看地图，F 飞行，V 切视角，K 选角色。第 4 版保留 67 个校园与样板点位、3 个创作实验点、6 个校园人物和 20 个伙伴。游戏运行不依赖服务器或在线地图。
 
 **第一次参与开发**　[协作步骤](CONTRIBUTING.md) · [开发日志](docs/DEVLOG.md) · [设计思路](docs/DESIGN.md) · [写一个新玩法](docs/MODS.md) · [构建和复建](SOURCE.md)
 
@@ -27,17 +43,19 @@ git clone https://github.com/iloveqjh/nanyue-campus-playground.git
 cd nanyue-campus-playground
 npm ci
 npm run build
+npm run build:map -- --html-only
 ```
 
 建议使用 Node.js 24 或 26。打开 `dist/南粤校园漫游.html`。首次安装需要联网。仓库含运行缓存，单改游戏无需安装 Blender、下载素材大包或申请 API 密钥。改完源码重新构建，再刷新页面。
 
 ## 建模与素材下载
 
-完整版提供第 3 版日夜校园、独立四人间原型、游戏和截图。伙伴模型沿用第 2 版，影片和基础素材可从首版归档下载。
+第 4 版完整版含游戏、离线导览、高清图和日景、晚霞、夜景三份可编辑工程。单独的四人间原型见第 3 版，伙伴模型沿用第 2 版。GitHub 自动生成的源码包不含大型 Blender 工程。
 
 | 想做什么 | 下载 | 里面有什么 |
 | --- | --- | --- |
-| 改新版校园与宿舍 | [第 3 版完整包](https://github.com/iloveqjh/nanyue-campus-playground/releases/download/v0.7.1-club.3/campus-full.zip) | 日夜工程各 99 个机位，四人间 BLEND 和 GLB，25 张游戏截图和 23 张渲染图 |
+| 改校园模型 | [日景](https://github.com/iloveqjh/nanyue-campus-playground/releases/download/v0.7.1-club.4/campus-day.blend) · [晚霞](https://github.com/iloveqjh/nanyue-campus-playground/releases/download/v0.7.1-club.4/campus-sunset.blend) · [夜景](https://github.com/iloveqjh/nanyue-campus-playground/releases/download/v0.7.1-club.4/campus-night.blend) | 每份 126 个固定机位。晚霞版另有 15 秒教学湖运镜，详见[帧号表](docs/club4/BLENDER.txt) |
+| 取独立宿舍原型 | [第 3 版完整包](https://github.com/iloveqjh/nanyue-campus-playground/releases/download/v0.7.1-club.3/campus-full.zip) | 日夜工程各 99 个机位，四人间 BLEND 和 GLB，25 张游戏截图和 23 张渲染图 |
 | 取首版校园底模 | [日景](https://github.com/iloveqjh/nanyue-campus-playground/releases/download/v0.7.1-club.1/campus-day.blend) · [夜景](https://github.com/iloveqjh/nanyue-campus-playground/releases/download/v0.7.1-club.1/campus-night.blend) | Blender 5.3.1 工程，各 89 个机位。两份可独立打开 |
 | 看建模成果 | [日夜图册](https://github.com/iloveqjh/nanyue-campus-playground/releases/download/v0.7.1-club.1/gallery.html) · [画面对照](https://github.com/iloveqjh/nanyue-campus-playground/releases/download/v0.7.1-club.1/comparison.html) | 下载后浏览器打开，分别有 89 对机位和 19 组开发对照 |
 | 从旧版本重新生成 | [0.4 输入与 0.5 构建包](https://github.com/iloveqjh/nanyue-campus-playground/releases/download/v0.7.1-club.1/model-history.zip) · [0.5 日夜底模](https://github.com/iloveqjh/nanyue-campus-playground/releases/download/v0.7.1-club.1/campus-base.zip) | 历史工程、建模脚本、校验程序和中间文件 |

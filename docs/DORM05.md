@@ -1,5 +1,7 @@
 # 南粤校园漫游 · 社团版第 3 版
 
+> 历史记录。自度桥西端在[第 4 版](MAP06.md)已改为室外沿溪步道，旧版穿楼路线仅对应本页的版本。
+
 [下载试玩包](https://github.com/iloveqjh/nanyue-campus-playground/releases/download/v0.7.1-club.3/campus-play.zip) · [下载包含日夜校园和宿舍原型的完整包](https://github.com/iloveqjh/nanyue-campus-playground/releases/download/v0.7.1-club.3/campus-full.zip)
 
 ## 先走一次 A5

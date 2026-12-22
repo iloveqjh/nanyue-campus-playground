@@ -86,7 +86,7 @@ const prefix=final?'release-':'qa-'
   const fs=require('node:fs')
   const size=fs.statSync(await file.path()).size
   assert.ok(size>50000)
-  console.log('PASS 47 thumbnails, map filtering & flight, A5 walkthrough, daylight presets, hide HUD, save PNG',size)
+  console.log('PASS 70 thumbnails, map filtering & flight, A5 walkthrough, daylight presets, hide HUD, save PNG',size)
   await click('#more');await p.selectOption('#quality','1');await p.selectOption('#speed','36')
   await p.selectOption('#radius','2.25');await click('#performance');await click('#sounds');await click('#showKeys')
   await click('#practice');await wait(326)

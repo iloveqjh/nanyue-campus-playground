@@ -1,0 +1,32 @@
+body{background:#dbe9ce;color:var(--fg)}
+#book{width:100%;height:100dvh;max-height:none;border:0;border-radius:0;grid-template-columns:minmax(0,1fr) clamp(330px,26vw,416px)}
+#destination{background:#fbfcf9}
+#destination header{padding:25px 19px 18px}
+#destination h1{color:#173f35;font-size:24px;font-weight:750;letter-spacing:.06em}
+#destination h1 span{font-size:14px;letter-spacing:.1em;font-weight:500;border-left:1px solid #92aca3;padding-left:13px;margin-left:13px}
+#destList button{padding:11px 10px}
+#destList small{line-height:1.45}
+#book #printMap{background:#174e43;color:white;position:absolute;top:16px;left:16px;padding:10px 17px;font-weight:550;font-size:14px;box-shadow:0 3px 12px #27433222}
+#book #printMap:hover{background:#0b6957}
+#book #mapBtns button:hover{background:#dfefe3}
+@media(max-width:900px){#book{grid-template-columns:minmax(0,1fr) 290px}}
+@media(max-width:680px) and (min-height:451px){
+ #book{grid-template-columns:minmax(0,1fr);grid-template-rows:55% 45%}
+ #destination header{padding:10px 16px 8px}
+ #destination h1{font-size:18px}
+ #destList button{padding:7px 9px}
+ #book #printMap{font-size:12px;top:8px;left:8px;padding:7px 10px}
+}
+@media(max-height:450px){#book{grid-template-columns:minmax(0,1fr) 269px;grid-template-rows:100%}#destination header{padding:7px 12px}#destination h1{font-size:17px}}
+#mapPhoto{background:#fffef9;position:absolute;bottom:25px;left:14px;border-radius:14px;overflow:hidden;width:min(375px,44%);box-shadow:0 3px 26px #173a3833}
+#mapPhoto img{width:100%;aspect-ratio:16/9;max-height:29dvh;display:block;object-fit:cover}
+#mapPhoto b{display:block;padding:9px 15px;font-size:14px}
+#mapPhoto button{position:absolute;right:7px;top:7px;width:30px;height:30px;border-radius:50%;background:#fffffff2}
+#book #mapFilms{flex-shrink:0}
+@media(max-width:1150px){#destination h1{font-size:19px}#destination h1 span{display:none}}
+@media(max-width:680px){#mapPhoto b{font-size:11px;padding:5px 6px}#mapPhoto button{width:24px;height:24px}#mapPhoto img{max-height:20dvh}}
+#mapPhoto div{display:flex;align-items:center;justify-content:space-between;gap:5px;padding:7px 10px}
+#mapPhoto div b{padding:0}
+#mapOpen{display:block;white-space:nowrap;font-weight:600;background:#155849;color:#fff;text-decoration:none;line-height:1.3;border-radius:7px;padding:7px 11px;font-size:13px}
+#mapOpen:hover,#mapOpen:focus-visible{background:#007858}
+@media(max-width:680px){#mapPhoto{width:min(55%,310px);left:8px}#mapPhoto div{padding:5px 6px}#mapOpen{font-size:11px;padding:7px 6px}}

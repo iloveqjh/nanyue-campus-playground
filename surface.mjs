@@ -1,4 +1,5 @@
 import {indirect} from './light-field.mjs'
+import {snowLayer} from './snow-weather.mjs'
 // Shader colours are graded once into screen space before the post pass.
 export const vertex=`
 attribute float matId;
@@ -32,6 +33,13 @@ void main() {
     p.xz+=delta.xz*impulse*.512+vec2(.019,.058)*impulse;
     p.y-=.088*impulse;
    }
+  }
+  if(clothUV.y>=2.&&clothUV.y<=3.01){
+   float tip=clothUV.y-2.,reach=clothUV.x;
+   float gust=sin(1.27*tick-.25*p.x-.082*p.z-.66*reach);
+   float flutter=sin(5.6*tick+2.6*p.x+3.9*p.z-p.y*1.32-2.8*tip);
+   p.xz+=vec2(1.,.24)*(gust*(.052*reach*reach+.021*tip)+flutter*.012*tip);
+   p.y+=.017*tip*flutter;
   }
   if(clothUV.y<-.5){
    float gust=sin(2.15*tick+p.x*.95-.54*p.z)+.35*sin(3.8*tick+p.z*2.4);
@@ -127,6 +135,7 @@ vec3 sampleSky(vec3 d,float bias){
    float horizon=smoothstep(.38,1.,y);
    fall=fall*mix(vec3(.99,.929,1.),vec3(1.23,.805,.611),horizon);
    fall+=vec3(.146,.071,.042)*pow(sat(dot(sun,d)),14.);
+   fall+=vec3(.154,.096,.038)*pow(sat(dot(sun,d)),95.)*(1.-overcast);
    c=mix(c,fall,amber);
   }
   float s=sat(dot(d,sun));
@@ -166,6 +175,8 @@ vec3 throughAir(vec3 color,vec3 p,vec3 d,float dist,float altitude){
  tint+=pow(sat(dot(sun,d)),9.)*vec3(.147,.105,.085)*(1.-dark);
  float height=smoothstep(5.,480.,p.y);
  mist*=1.-height*.236;
+ // Preserve local contrast over the campus in blue-hour aerial views.
+ mist*=1.-.28*smoothstep(.7,.94,dark)*smoothstep(28.,108.,altitude)*(1.-smoothstep(380.,685.,dist));
  color=mix(color,tint,mist);
  if(dist>5800.){
    float farMix=smoothstep(5800.,19600.,dist);
@@ -360,6 +371,9 @@ vec3 finish(vec3 base,inout vec3 n,vec3 p,int type,float dist,inout float rough)
  if(type==3){
   layer=0.;scale=vec2(.4167,.556);amp=.96;bump=.55;
   base=mix(base,base*vec3(.893,1.041,1.097),step(base.g*2.,base.r));
+ }else if(type==23){
+  // Alternating 8 m strips of synthetic turf. Keep the meadow's bare soil off the pitch.
+  layer=3.;scale=vec2(.78);amp=.33;bump=.37;
  }else if(type==4){
   float clump=noise(p.xz*.129)*.55+noise(p.xz*.471)*.28+noise(p.xz*1.71)*.17;
   float bare=smoothstep(.522,.78,clump);
@@ -413,8 +427,7 @@ vec3 finish(vec3 base,inout vec3 n,vec3 p,int type,float dist,inout float rough)
   scale=vec2(type==10?.535:.352);
   if(type==10)base*=.868;
  }else if(type==11){
-  layer=9.;scale=vec2(1.303);amp=.553;bump=.814;
-  base*=.814;
+  layer=9.;scale=vec2(1.303);amp=.34;bump=.25;
  }else if(type==17){
   layer=6.;scale=vec2(.765,.638);amp=.887;bump=.71;
  }else if(type==18){
@@ -455,6 +468,7 @@ vec3 finish(vec3 base,inout vec3 n,vec3 p,int type,float dist,inout float rough)
  }
  return base;
 }
+${snowLayer}
 void main(){
  vec3 p=wPos;
  if(mirror>.5&&p.y<mix(.046,.491,wetGround))discard;
@@ -492,14 +506,14 @@ void main(){
  fill=mix(fill,mix(vec3(.236,.225,.223),vec3(.766,.791,.831),up),cloud);
  vec3 daylight=mix(vec3(1.188,1.073,.915),vec3(1.825,.766,.349),amber)*(1.-dark)*(1.-.934*cloud);
  float cover=openSky(p+geometryNormal*.815+vec3(0.,.32,0.));
- if(snowCover>.01 && island<.5 && spec.w>=0. && kind!=1 && kind!=2 && kind!=9 && kind!=13 && geometryNormal.y>.35){
-  float slope=smoothstep(.42,.89,geometryNormal.y);
-  float snowPatch=noise(p.xz*.41)*.72+noise(p.xz*1.49)*.28;
-  float exposure=smoothstep(.32,.83,cover);
-  float edge=smoothstep(.3,.66,snowPatch);
-  float dust=snowCover*slope*exposure*mix(.35,.96,edge);
-  vec3 powder=mix(vec3(.64,.74,.83),vec3(.91,.95,.97),edge);
-  albedo=mix(albedo,powder,dust);
+ float dust=0.;
+ vec3 powder=vec3(0.);
+ if(snowCover>.01 && island<.5 && spec.w>=0. && kind!=1 && kind!=2 && kind!=9 && kind!=12 && kind!=13 && geometryNormal.y>.25){
+  if(p.y>22.&&geometryNormal.y>.92)cover=max(cover,openSky(p+vec3(0.,1.625,0.)));
+  dust=snowCover*snowLayer(p,geometryNormal,kind,cover,dist,patternUV);
+  float fleck=noise(p.xz*.811)*.47+noise(p.xz*3.81)*.31+noise(p.xz*17.21)*.22;
+  powder=mix(vec3(.688,.752,.847),vec3(.97,.977,1.),fleck);
+  if(kind!=5)albedo=mix(albedo,powder,dust*.966);
   spec.z=mix(spec.z,.81,dust);
   specPow=mix(specPow,17.,dust);
  }
@@ -533,6 +547,12 @@ void main(){
   }
   light=.41*max(dot(n,sun),0.)+.34*abs(dot(n,sun))+.135*height;
   visibility=mix(.2,1.,visibility);
+  if(patternUV.y>=2.&&patternUV.y<=3.01){
+   float tip=patternUV.y-2.;
+   albedo*=1.23+.27*patternUV.x+.15*tip;
+   light+=.12*(1.-abs(dot(n,v)));
+  }
+  albedo=mix(albedo,powder,dust*.94);
  }
  if(patternUV.y< -2.&&patternUV.y> -4.){
    float crossLeaf=abs(patternUV.x*2.-1.);
@@ -558,7 +578,7 @@ void main(){
   lampsLit*=.62;
  }
  float sheen=pow(max(dot(sun,reflected),0.),specPow)*(1.-spec.z);
- if(kind==5||kind==16)sheen*=.25;
+ if(kind==5||kind==16||kind==23||kind==11)sheen*=.25;
  vec3 rgb=albedo*(fill+daylight*light*visibility+lampsLit)+daylight*sheen*.19*visibility;
  float fresnel=pow(1.-sat(dot(n,v)),3.0);
  if(spec.w>.5)rgb+=dark*mix(vec3(.038,.059,.093),vec3(.138,.14,.19),up)*fresnel;
@@ -671,7 +691,8 @@ void main(){
   float grime=noise(uv*vec2(4.57,.978))*.46+noise(uv*.82)*.54;
   rgb+=vec3(.036,.035,.033)*grime*grime*parallax*(1.-dark);
   rgb*=1.-mullion*.39*parallax;
-  rgb+=vec3(.704,.502,.303)*lit*(dark+.152*amber)*(.089+.246*room);
+  float aerialWindows=smoothstep(28.,108.,eye.y)*smoothstep(.58,.95,dark);
+  rgb+=vec3(.704,.502,.303)*lit*(dark+.152*amber)*(.089+.246*room)*(1.+aerialWindows*1.7);
  }
  if(kind==1){
   vec2 wave=p.xz*vec2(1.65,3.1);

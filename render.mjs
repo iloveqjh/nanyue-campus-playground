@@ -3,7 +3,7 @@ import {makeSnow} from './snow-weather.mjs'
 import {region} from './landscape.mjs'
 import {loadCampus,clamp} from './packet.mjs'
 import * as S from './surface.mjs'
-import {surfaceType} from './natural.mjs'
+import {sportPaint,surfaceType} from './natural.mjs'
 import {Turf,leafSpray,detailTrees,Visitors} from './botany.mjs'
 const V=T.Vector3,M=T.Matrix4
 const uniforms=names=>Object.fromEntries(names.split(' ').map(k=>[k,{value:null}]))
@@ -74,7 +74,7 @@ export class Studio{
   u.weave={value:maps.weave};u.brushed={value:maps.brushed}
   u.surfaces={value:maps.surfaces};u.skies={value:maps.skies}
   u.skyYaw={value:maps.yaw};u.overcast={value:.18};u.wetGround={value:0};u.snowCover={value:0}
-  this.snow=makeSnow();this.scene.add(this.snow.points);this.snowfall=false
+  this.snow=makeSnow(u);this.scene.add(this.snow.points);this.snowfall=false
   const land=new T.DataTexture(new Uint8Array(maps.land),512,512,T.RGFormat)
   land.magFilter=land.minFilter=T.LinearFilter
   land.needsUpdate=true
@@ -135,10 +135,10 @@ export class Studio{
   for(let i=0;i<data.length;i++){
    const [name,s,type,day,e,glow,metal,rough]=data[i]
    const glass=type===0&&/^NY_/.test(name)&&rough<.2&&metal>.4&&glow>.2
-   ar.set([...rgb(s),glass?2:surfaceType(name,type,metal,rough)],i*4)
+   ar.set([...rgb(sportPaint.get(name)??s),glass?2:surfaceType(name,type,metal,rough)],i*4)
    ar.set([...rgb(e),glow],(1024+i)*4)
    // Some legacy glass panes use opaque shading. Keep their finish, skip snow.
-   const flag=glass?-1:/玻璃|水面/.test(name)?-.25:name==='互动'?1:0
+   const flag=glass?-1:/玻璃|水面|雪檐|积雪/.test(name)?-.25:name==='互动'?1:0
    ar.set([day,metal,rough,flag],(2048+i)*4)
   }
   this.colors.needsUpdate=true
@@ -171,8 +171,15 @@ export class Studio{
   const dark=T.MathUtils.smoothstep(amount,.50,.993)
   const amber=(1-T.MathUtils.smoothstep(amount,.51,.98))*T.MathUtils.smoothstep(amount,.02,.5)
   const t=Math.min(1,amount*1.92)
-  if(Math.abs(t-this.skyTime)>.025){
-   this.skyTime=t;this.sun.set(-.54-t*.21,.724-.583*t,.433-.135*t).normalize()
+  const lake=this.lakeSun&&amount>=.25&&amount<.75
+  const sky=this.clearSnow
+  const sun=sky&&this.u.snowCover.value>0&&Math.abs(amount-sky.time)<.04?sky.sun:null
+  if(Math.abs(t-this.skyTime)>.025||lake!==this.wasLake||sun!==this.shotSun){
+   this.skyTime=t;this.wasLake=lake;this.shotSun=sun
+   // Match the direction of the sun and its reflection in the lake shot.
+   if(sun)this.sun.fromArray(sun).normalize()
+   else if(lake)this.sun.set(-.86,.149,-.49).normalize()
+   else this.sun.set(-.54-t*.21,.724-.583*t,.433-.135*t).normalize()
    this.invalidate()
   }
   set(this.u,{dark,amber});set(this.pu,{dark,amber})
@@ -297,14 +304,15 @@ export class Studio{
   this.pu.clip.value.set(camera.near,camera.far)
   this.palette()
   u.tick.value=t;r.info.reset()
+  if(u.snowCover.value>.01&&!this.island)this.snow.capture(this,edits)
   if(this.island)this.islandPass()
   else if(this.indoor){
    this.turf.mesh.visible=this.visitors.mesh.visible=false
    u.reflectOn.value=0
   }else this.campusPass(t,edits,active)
   const flakes=this.snow.points
-  flakes.visible=!this.island&&this.snowfall
-  if(flakes.visible)this.snow.update(camera,t,r.domElement.height,u.dark.value)
+  flakes.visible=!this.island&&!this.indoor&&this.snowfall
+  if(flakes.visible)this.snow.update(camera,t,r.domElement.height,u.dark.value,this.quality)
   r.setRenderTarget(this.frame)
   if(this.indoor&&!this.island)this.drawLevel()
   else r.render(this.scene,camera)
@@ -343,7 +351,10 @@ export class Studio{
    r.autoClear=false;r.clearDepth()
   }
   campus.group.visible=this.sky.visible=false
+  const snow=u.snowCover.value
+  u.snowCover.value=0
   r.render(scene,camera)
+  u.snowCover.value=snow
   r.autoClear=true
   campus.group.visible=this.sky.visible=true
  }
